@@ -138,6 +138,40 @@ const email = 'hello@isaure-lohest.com';
       raise(form);
     };
 
+    // le champ « Votre projet » grandit, mais la carte reste entière dans l'écran
+    const fitTextarea = (ta: HTMLTextAreaElement) => {
+      const note = ta.closest<HTMLElement>('[data-note]');
+      if (!note || note.hidden) return;
+      const top = 56;
+      const edge = 16;
+      const cs = getComputedStyle(note);
+      const chromeW = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      // largeur : la carte suit celle du champ (si on l'a étiré à la main), sans dépasser l'écran
+      const maxW = window.innerWidth - 2 * edge - chromeW;
+      ta.style.maxWidth = `${Math.max(200, maxW)}px`;
+      if (ta.style.width) {
+        note.style.width = `${Math.min(ta.offsetWidth, Math.max(200, maxW)) + chromeW}px`;
+        const over = note.offsetLeft + note.offsetWidth - (window.innerWidth - edge);
+        if (over > 0) note.style.left = `${Math.max(edge, Math.round(note.offsetLeft - over))}px`;
+        else if (note.offsetLeft < edge) note.style.left = `${edge}px`;
+      }
+      // hauteur : la carte reste entière dans l'écran
+      const chromeH = note.offsetHeight - ta.offsetHeight;
+      ta.style.maxHeight = `${Math.max(72, window.innerHeight - top - edge - chromeH)}px`;
+      const overflow = note.offsetTop + note.offsetHeight - (window.innerHeight - edge);
+      if (overflow > 0) note.style.top = `${Math.max(top, Math.round(note.offsetTop - overflow))}px`;
+    };
+    root.querySelectorAll<HTMLTextAreaElement>('textarea').forEach((ta) => {
+      const grow = () => {
+        ta.style.height = 'auto';
+        ta.style.height = `${ta.scrollHeight}px`;
+        fitTextarea(ta);
+      };
+      ta.addEventListener('input', grow);
+      new ResizeObserver(() => fitTextarea(ta)).observe(ta);
+      window.addEventListener('resize', () => fitTextarea(ta));
+    });
+
     const drawRules = () => {
       const rules = [...root.querySelectorAll<HTMLElement>('.note__rule')];
       drawInkRules(rules, 401);
@@ -428,6 +462,11 @@ const email = 'hello@isaure-lohest.com';
     resize: none;
     user-select: text;
     touch-action: auto;
+  }
+  .note__field textarea {
+    resize: both;
+    min-height: 4.5em;
+    min-width: 200px;
   }
   .note__field input:focus,
   .note__field textarea:focus {
