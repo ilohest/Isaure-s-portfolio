@@ -24,6 +24,6 @@ chmod -R a+rX dist
 
 rm -rf "$LIVE.backup"
 cp -a "$LIVE" "$LIVE.backup"
-rsync -aL --delete dist/ "$LIVE/"
+rsync -aL --delete --delete-excluded --exclude=.DS_Store dist/ "$LIVE/"
 systemctl reload apache2
 echo "=== $(date -Is) terminé ==="

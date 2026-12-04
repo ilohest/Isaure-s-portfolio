@@ -180,7 +180,7 @@ if [[ "$DO_RELOAD" == "1" ]]; then
 fi
 
 # -e ssh partage la meme connexion (ControlMaster) que les appels ssh ci-dessus/dessous.
-RSYNC_CMD=(rsync -avzL --delete -e "ssh $DEPLOY_SSH_OPTS" "$LOCAL_DIST/" "$REMOTE:$REMOTE_DIST/")
+RSYNC_CMD=(rsync -avzL --delete --delete-excluded --exclude=.DS_Store -e "ssh $DEPLOY_SSH_OPTS" "$LOCAL_DIST/" "$REMOTE:$REMOTE_DIST/")
 
 echo "SSH pre (mkdir + backup): $REMOTE_PRE_CMD"
 if [[ "$DO_BACKUP" == "1" ]]; then

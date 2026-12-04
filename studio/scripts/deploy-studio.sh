@@ -8,6 +8,6 @@ ENV_FILE="${DEPLOY_ENV:-../scripts/deploy-vps.env}"
 set -a; source "$ENV_FILE"; set +a
 D=/var/www/html/isaure/sites/studio.isaure-lohest.com/current
 npx sanity build /tmp/studio-dist -y
-rsync -az --delete -e "ssh -o BatchMode=yes" /tmp/studio-dist/ "$DEPLOY_USER@$DEPLOY_HOST:$D/"
+rsync -az --delete --delete-excluded --exclude=.DS_Store -e "ssh -o BatchMode=yes" /tmp/studio-dist/ "$DEPLOY_USER@$DEPLOY_HOST:$D/"
 ssh -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "chmod -R a+rX $D"
 echo "OK — https://studio.isaure-lohest.com"
