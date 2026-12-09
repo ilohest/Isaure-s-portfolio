@@ -12,6 +12,18 @@
       "autoPort": false
     },
     {
+      "name": "portfolio-site",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "SHOW_UNPUBLISHED=1",
+        "npm",
+        "run",
+        "dev:site"
+      ],
+      "port": 4330,
+      "autoPort": false
+    },
+    {
       "name": "studio",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

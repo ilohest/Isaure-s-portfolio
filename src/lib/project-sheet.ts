@@ -39,7 +39,9 @@ interface RawProject {
 }
 
 const IMG = `{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }`;
-const QUERY = `*[_type == "project" && defined(language) && coalesce(published, true)]{
+// SHOW_UNPUBLISHED=1 (en local seulement) : affiche aussi les projets dont « Publié » est décoché
+const PUBLISHED_FILTER = process.env.SHOW_UNPUBLISHED === '1' ? 'true' : 'coalesce(published, true)';
+const QUERY = `*[_type == "project" && defined(language) && ${PUBLISHED_FILTER}]{
   language, "slug": slug.current, title, year, business, overview, siteUrl, siteLabel,
   "sector": sector->{ title, titleEn },
   "services": services[]->{ title, titleEn },

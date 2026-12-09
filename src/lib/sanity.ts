@@ -13,7 +13,9 @@ export const sanityClient = createClient({
 });
 
 // Un projet = un document par langue (fr / en), reliés par le même slug. Voir studio/schemaTypes/project.ts.
-const PROJECTS_QUERY = `*[_type == "project" && defined(slug.current) && defined(language) && coalesce(published, true)]{
+// SHOW_UNPUBLISHED=1 (en local seulement) : affiche aussi les projets dont « Publié » est décoché
+const PUBLISHED_FILTER = process.env.SHOW_UNPUBLISHED === '1' ? 'true' : 'coalesce(published, true)';
+const PROJECTS_QUERY = `*[_type == "project" && defined(slug.current) && defined(language) && ${PUBLISHED_FILTER}]{
   _id,
   language,
   title,

@@ -123,6 +123,11 @@ export const webDevelopmentPages = {
     'Vinciane Vinckenbosch',
     'Vinciane Vinckenbosch is a multilingual website project for a violist, combining an elegant public showcase with a Sanity administration studio for content, media, agenda, translations, and press documents.',
   ),
+  'le-campus': createWebProject(
+    'le-campus',
+    'Le Campus',
+    'Le Campus is a registration and invoicing platform for a physiotherapy training centre in Luxembourg: each online registration takes the payment, issues an invoice at the right VAT rate and counts the seats, and the founder runs it on her own.',
+  ),
   'studio-abime': createWebProject(
     'studio-abime',
     'Studio Abîme',

@@ -5,6 +5,7 @@ import { sanityClient } from './sanity';
 
 // Projets déjà portés (à synchroniser avec componentBySlug des gabarits WebProjectPage / BrandingProjectPage).
 const WEB_PORTED = new Set([
+  'le-campus',
   'suikinku',
   'alexia-momart',
   'vinciane-vinckenbosch',
@@ -43,7 +44,7 @@ const BRANDING_PORTED = new Set([
 export async function getProjectStaticPaths() {
   // « Publié » décoché dans le Studio : la page n'est pas générée (ni dans la liste Work, ni à son adresse)
   const hidden = new Set(
-    await sanityClient
+    process.env.SHOW_UNPUBLISHED === '1' ? [] : await sanityClient
       .fetch<string[]>(`array::unique(*[_type == "project" && published == false].slug.current)`)
       .then((slugs) => slugs.map((s) => { const { kind, slug } = parseProjectSlug(s); return `${kind}/${slug}`; }))
       .catch(() => [] as string[]),

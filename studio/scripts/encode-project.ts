@@ -181,7 +181,7 @@ const main = async () => {
       if (s.type === 'text') out.push({ _key: key(), _type: 'textSection', heading: T(s.heading, lang), body: rich(T(s.body, lang)) });
       else if (s.type === 'notes')
         out.push({ _key: key(), _type: 'notesSection', heading: T(s.heading, lang), body: rich(T(s.body, lang)), notes: (s.notes ?? []).map((n: L) => T(n, lang)).filter(Boolean) });
-      else if (s.type === 'image') out.push({ _key: key(), _type: 'imageSection', image: await imageRef(s.file), caption: T(s.caption, lang) });
+      else if (s.type === 'image') out.push({ _key: key(), _type: 'imageSection', image: await imageRef(s.file), caption: T(s.caption, lang), ...(s.joined ? { joined: true } : {}) });
       else if (s.type === 'images')
         out.push({
           _key: key(),
