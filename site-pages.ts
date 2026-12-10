@@ -123,6 +123,11 @@ export const webDevelopmentPages = {
     'Vinciane Vinckenbosch',
     'Vinciane Vinckenbosch is a multilingual website project for a violist, combining an elegant public showcase with a Sanity administration studio for content, media, agenda, translations, and press documents.',
   ),
+  bloomere: createWebProject(
+    'bloomere',
+    'Bloomere',
+    'Bloomere is the redesign of an online shop for a New York brand of organic cotton nap mats: each print is one tap away from the others, a name can be embroidered right on the product page, and the founder runs the shop on her own.',
+  ),
   'le-campus': createWebProject(
     'le-campus',
     'Le Campus',
