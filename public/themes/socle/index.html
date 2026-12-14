@@ -191,8 +191,9 @@
   <dl class="settings">
     <dt><strong>Primary</strong></dt><dd>The font used for headings, the shop's name, and display text. Choose from the Shopify font library.</dd>
     <dt><strong>Secondary</strong></dt><dd>Sets captions, numbers, and prices.</dd>
-    <dt><strong>Display size</strong></dt><dd>Scales large headings from 75% to 130%.</dd>
+    <dt><strong>Display size</strong></dt><dd>Scales every heading from 75% to 130%. Socle has three heading sizes, used the same way in every section: the display line (heroes and statements), the page title, and the section title.</dd>
     <dt><strong>Headings</strong></dt><dd><strong>As typed</strong> or <strong>Capitals</strong>.</dd>
+    <dt><strong>Heading weight</strong></dt><dd><strong>Light</strong>, <strong>Regular</strong> or <strong>Bold</strong>, for every heading in every section. Light only shows on font families that include a light weight.</dd>
     <dt><strong>Heading letter spacing</strong> and <strong>Label letter spacing</strong></dt><dd>Measured in hundredths of an em.</dd>
     <dt><strong>Body size</strong></dt><dd>From 13 to 17 pixels.</dd>
   </dl>
@@ -204,7 +205,7 @@
     <dt><strong>Button corners</strong></dt><dd>Rounds buttons, quantity, size, and option boxes. Form fields follow, up to 12 px. The highest values give fully rounded buttons.</dd>
     <dt><strong>Image corners</strong></dt><dd>Rounds every image framed within the page: product cards, collections, articles, editorial sections, and the cart. Images that run to the edge of the window stay square.</dd>
     <dt><strong>Vertical rhythm</strong></dt><dd>Scales the space above and below every section, from 70% to 140%.</dd>
-    <dt><strong>Button</strong></dt><dd>The default button look: <strong>Outlined</strong>, <strong>Filled</strong>, or <strong>Underlined</strong>. Many sections let you choose a different look for their own button.</dd>
+    <dt><strong>Button</strong></dt><dd>The default button look: <strong>Outlined</strong>, <strong>Filled</strong>, or <strong>Underlined</strong>. Sections with a button can follow it (<strong>Theme default</strong>) or choose a different look for their own button.</dd>
   </dl>
 
   <h3 id="ts-motion">Motion</h3>
@@ -292,10 +293,11 @@
   <div class="note">
     <p><strong>Settings most sections share.</strong> Unless noted, every section has:</p>
     <ul>
-      <li><strong>Space above and below</strong>: <strong>None</strong>, <strong>Tight</strong>, <strong>Normal</strong>, or <strong>Generous</strong>. It scales this section's own space; the <strong>Vertical rhythm</strong> theme setting still decides what normal means. Sections that run edge to edge start at <strong>None</strong>.</li>
+      <li><strong>Space above and below</strong>: <strong>None</strong>, <strong>Tight</strong>, <strong>Normal</strong>, or <strong>Generous</strong>. It scales this section's own space; the <strong>Vertical rhythm</strong> theme setting still decides what normal means. Sections that run edge to edge start at <strong>None</strong>. Product loop and Story chapters fill the window, so they do not have it.</li>
       <li>A <strong>Rules</strong> group: <strong>Rule above and below</strong> (<strong>None</strong>, <strong>Above</strong>, <strong>Below</strong>, <strong>Above and below</strong>), <strong>Rule color</strong> (taken from the section's color scheme), and <strong>Rule weight</strong> (<strong>Hairline</strong>, <strong>Medium</strong>, <strong>Thick</strong>).</li>
       <li><strong>Color scheme</strong>.</li>
-      <li>Where a section has a button: <strong>Button label</strong>, <strong>Button link</strong>, and <strong>Button</strong> (<strong>Filled</strong>, <strong>Outlined</strong>, or <strong>Underlined</strong>).</li>
+      <li>Where a section has a button: <strong>Button label</strong>, <strong>Button link</strong>, and <strong>Button</strong> (<strong>Theme default</strong>, <strong>Filled</strong>, <strong>Outlined</strong>, or <strong>Underlined</strong>).</li>
+      <li>Where a section has a color of its own (words over a picture, the overlay, a panel): a <strong>color scheme</strong> and a <strong>Shade</strong> from it, so every color stays inside your palette.</li>
     </ul>
     <p>Text fields described as "Leave this blank to keep the theme's own wording" use the theme's translated wording when empty.</p>
   </div>
@@ -356,7 +358,7 @@
     <p>A photograph that fills the window, with a heading, a short text, and a button at its foot.</p>
     <dl class="settings">
       <dt><strong>Image</strong>, <strong>Height</strong>, <strong>Margin around the picture</strong>, and <strong>Corner radius</strong></dt><dd>Height is the share of the window the section fills.</dd>
-      <dt><strong>Run behind the menu</strong></dt><dd>When the hero is the first section on the page, the header floats over the picture.</dd>
+      <dt><strong>Run behind the menu</strong></dt><dd>When the hero is the first section on the page, the header floats over the picture and scrolls away with it, except the corner menu, which stays.</dd>
       <dt><strong>Logo</strong> and <strong>Logo width</strong></dt><dd>An optional logo in the middle of the picture.</dd>
       <dt><strong>Kicker</strong>, <strong>Heading</strong>, <strong>Text</strong>, <strong>Text position</strong>, and <strong>Text color</strong></dt><dd>Words at the bottom left or bottom right.</dd>
       <dt><strong>Overlay color</strong> and <strong>Overlay strength</strong></dt><dd>Darkens the picture so the words stay readable. At zero the photograph is left alone.</dd>
@@ -369,7 +371,7 @@
     <dl class="settings">
       <dt><strong>Heading</strong>, <strong>Height</strong>, <strong>Margin around the picture</strong>, <strong>Space between the panels</strong>, and <strong>Corner radius</strong></dt><dd>At 100% height, the header and the section fill the first screen exactly.</dd>
       <dt><strong>Width of the object panel</strong></dt><dd><strong>The same as the photograph</strong>, <strong>Narrower</strong>, or <strong>Wider</strong>.</dd>
-      <dt>The object panel: <strong>Image</strong>, <strong>Panel color</strong>, <strong>Space around the object</strong></dt><dd>The image is never cropped, so a cut-out on a plain background works best.</dd>
+      <dt>The object panel: <strong>Image</strong>, <strong>Panel color</strong>, <strong>Space around the object</strong></dt><dd>The image fills the panel inside its margin, cropped around the focal point set in the admin.</dd>
       <dt>The photograph: <strong>Image</strong></dt><dd>Fills its panel and is cropped to fit around its focal point.</dd>
       <dt><strong>Caption</strong></dt><dd>A few lines under the panels, with the button.</dd>
     </dl>
@@ -436,7 +438,7 @@
       <dt><strong>Image</strong>, <strong>Image position</strong>, and <strong>Keep the image in view while scrolling</strong></dt><dd>The picture stays in place on large screens.</dd>
       <dt><strong>Kicker</strong>, <strong>Heading</strong>, <strong>Text</strong>, <strong>Text vertical position</strong>, <strong>Alignment</strong>, and <strong>Text color</strong></dt><dd>Words set over the picture.</dd>
       <dt><strong>Overlay color</strong> and <strong>Overlay strength</strong></dt><dd>Keeps the words readable.</dd>
-      <dt><strong>Products shown at a time</strong></dt><dd>One to three cards per row.</dd>
+      <dt><strong>Products shown at a time</strong></dt><dd>One to three cards per row on large screens. Phones and tablets show one card and a half.</dd>
     </dl>
     <p><strong>Collection block:</strong> <strong>Collection</strong>, <strong>Heading</strong>, <strong>Link the title to the collection</strong>, <strong>Products to show</strong>.</p>
   </div>
@@ -465,8 +467,7 @@
     <p>A large heading across the page, a small picture, and one passage of text that flows over two columns.</p>
     <dl class="settings">
       <dt><strong>Heading</strong>, <strong>Image</strong>, and <strong>Text</strong></dt><dd>The text fills the left column first and runs into the right one only when it is longer.</dd>
-      <dt><strong>Lines before the second column</strong></dt><dd>How tall each column runs.</dd>
-      <dt><strong>Display weight</strong></dt><dd><strong>Regular</strong> or <strong>Light</strong>. Light only shows on font families that include a light weight.</dd>
+      <dt><strong>Columns</strong></dt><dd>One or two. In two, the text is shared evenly between them and always shown in full.</dd>
       <dt><strong>Justify the heading</strong>, <strong>Heading in capitals</strong>, and <strong>Columns in capitals</strong></dt><dd>Typographic options.</dd>
     </dl>
   </div>
@@ -678,7 +679,7 @@
       <dt><strong>Columns</strong>, <strong>Per page</strong>, <strong>Alignment</strong>, and <strong>Picture shape</strong></dt><dd>Below large screens the grid falls to two columns, then to one.</dd>
       <dt><strong>Heading</strong>, <strong>Show the page title</strong>, and <strong>Text</strong></dt><dd>Leave the heading blank to use the blog's name.</dd>
       <dt><strong>Show the categories</strong></dt><dd>Filters by article tag.</dd>
-      <dt><strong>Show the image</strong>, <strong>Show the date</strong>, <strong>Show the excerpt</strong>, <strong>Excerpt length</strong>, <strong>Show a read-more line</strong>, and <strong>Read-more text</strong></dt><dd>What each card shows. The article's own excerpt is used when it has one.</dd>
+      <dt><strong>Show the image</strong>, <strong>Show the date</strong>, <strong>Show the excerpt</strong>, <strong>Excerpt length</strong>, <strong>Show a read-more line</strong>, and <strong>Read-more text</strong></dt><dd>What each card shows. Excerpt length applies to articles without an excerpt of their own, cut at a whole word; an article's own excerpt is shown whole.</dd>
     </dl>
   </div>
 
@@ -686,7 +687,7 @@
     <h4>Article</h4>
     <p>A single article, set for comfortable reading, with an optional table of contents, reading progress line, and the products it mentions.</p>
     <dl class="settings">
-      <dt><strong>Alignment</strong>, <strong>Reading width</strong>, and <strong>Reading size</strong></dt><dd>Reading width is measured in characters, so the line length follows your font.</dd>
+      <dt><strong>Alignment</strong>, <strong>Reading width</strong>, and <strong>Reading size</strong></dt><dd>Reading width is measured in characters, so the line length follows your font. Reading size applies on screens wider than a phone.</dd>
       <dt><strong>Opening</strong> and <strong>Picture shape</strong></dt><dd><strong>Picture beside the title</strong> or <strong>Picture under the title</strong>.</dd>
       <dt><strong>Show the date</strong>, <strong>Show the reading time</strong>, <strong>Show the author</strong>, <strong>Show the tags</strong>, <strong>Show the image</strong>, <strong>Show the previous and next articles</strong>, and <strong>Show a link back to the journal</strong></dt><dd>What surrounds the text.</dd>
       <dt><strong>Show a reading line at the top</strong>, <strong>Show the contents</strong>, and <strong>Open with a drop cap</strong></dt><dd>The contents are built from the article's headings when it has three or more.</dd>
@@ -763,7 +764,7 @@
   <h3 id="pp-settings">Section settings</h3>
   <dl class="settings">
     <dt><strong>Image column</strong></dt><dd><strong>Left column</strong> or <strong>Right column</strong>.</dd>
-    <dt><strong>First image fills the screen</strong></dt><dd>The first picture takes the full height of the window.</dd>
+    <dt><strong>First image fills the screen</strong></dt><dd>With the gallery in a grid, the first picture takes the full height of the window.</dd>
     <dt><strong>Open one collapsible row at a time</strong></dt><dd>Opening a row closes the others.</dd>
     <dt><strong>Gallery</strong></dt><dd><strong>Grid: the first large, then two by two</strong>, <strong>Stack: one under another</strong>, or <strong>Carousel with thumbnails</strong>. On phones, the pictures always slide sideways one at a time.</dd>
     <dt><strong>Show only the chosen variant's pictures</strong></dt><dd>Each variant's picture starts its group; the pictures after it belong to it until the next variant's picture. Pictures before the first variant picture are shared by all variants.</dd>
