@@ -71,3 +71,15 @@ Ajouter au vhost Apache, à côté de `/api/contact` :
 ProxyPass        /api/ingredients http://127.0.0.1:8787/api/ingredients
 ProxyPassReverse /api/ingredients http://127.0.0.1:8787/api/ingredients
 ```
+
+## Support du thème Shopify « Socle »
+
+`theme-support.js` : le formulaire de `public/themes/socle/support.html` poste sur
+`/api/contact` avec `source = "socle-theme"`. Le service envoie alors un mail
+« [Socle support] … » (magasin, version, sujet) et un accusé de réception propre au
+support (réponse sous deux jours ouvrés). Le formulaire marche aussi sans
+JavaScript : le service renvoie alors sur la page, avec `#sent` ou `#not-sent`.
+Un champ piège invisible (`website`) écarte les robots.
+
+Les deux pages viennent du dépôt du thème (`docs/index.html`, `docs/support.html`) :
+les y modifier, puis les recopier ici.

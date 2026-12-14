@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socle theme documentation</title>
+<meta name="description" content="How to set up and customize Socle, a Shopify theme for small catalogs of considered products.">
+<style>
+  :root {
+    --ground: #f7f5f0;
+    --ink: #161514;
+    --muted: #4a4741;
+    --rule: #d9d4c7;
+    --panel: #efece4;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem;
+    background: var(--ink); color: var(--ground); padding: 0.5rem 1rem; z-index: 10;
+  }
+  .skip:focus { top: 1rem; }
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 3.5rem 1.5rem 2.5rem;
+  }
+  .masthead__inner, .layout { max-width: 76rem; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 0.75rem;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.2; color: var(--ink); }
+  h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin: 0; letter-spacing: -0.01em; }
+  .lede { font-family: var(--serif); font-size: 1.3rem; color: var(--muted); max-width: 40rem; margin: 1rem 0 0; }
+  h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    margin: 0 0 1.25rem;
+    padding-top: 3.5rem;
+  }
+  h3 { font-size: 1.45rem; margin: 2.5rem 0 0.75rem; }
+  h4 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+  p, ul, ol, dl { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.35rem; }
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 4rem;
+    padding: 0 1.5rem 5rem;
+  }
+  .toc {
+    border-bottom: 1px solid var(--rule);
+    padding: 1.5rem 0;
+  }
+  .toc h2 {
+    font-family: var(--sans); font-size: 0.8125rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); padding: 0; margin: 0 0 0.75rem;
+  }
+  .toc ol { list-style: none; padding: 0; margin: 0; columns: 2 12rem; column-gap: 2rem; }
+  .toc li { margin: 0 0 0.4rem; break-inside: avoid; }
+  .toc a { text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  @media (min-width: 64rem) {
+    .layout { grid-template-columns: 14rem minmax(0, 1fr); }
+    .toc {
+      position: sticky; top: 0; align-self: start;
+      max-height: 100vh; overflow-y: auto;
+      border-bottom: 0; padding: 3.5rem 0 2rem;
+    }
+    .toc ol { columns: auto; }
+  }
+  main { max-width: 46rem; min-width: 0; }
+  main > section { border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
+  main > section:last-child { border-bottom: 0; }
+  strong { font-weight: 600; }
+  .muted { color: var(--muted); }
+  .note {
+    background: var(--panel);
+    border-left: 2px solid var(--ink);
+    padding: 0.9rem 1.1rem;
+    margin: 1.25rem 0;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  dl.settings { margin: 0.5rem 0 1.5rem; }
+  dl.settings dt { margin-top: 0.85rem; }
+  dl.settings dd { margin: 0.15rem 0 0; color: var(--muted); }
+  .section-entry { border-top: 1px solid var(--rule); margin-top: 2.25rem; }
+  .section-entry h4 { margin-top: 1.5rem; }
+  .meta { font-size: 0.875rem; color: var(--muted); margin: -0.25rem 0 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.975rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  details { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
+  details:last-of-type { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; }
+  details > div { padding-top: 0.6rem; }
+  code { font-family: var(--mono); font-size: 0.9em; background: var(--panel); padding: 0.05em 0.3em; }
+  footer.colophon { border-top: 1px solid var(--rule); padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.9375rem; }
+  footer.colophon p { max-width: 76rem; margin: 0 auto; }
+  @media print {
+    .toc, .skip { display: none; }
+    .layout { display: block; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="eyebrow">Theme documentation · Version 0.1.0</p>
+    <h1>Socle</h1>
+    <p class="lede">A Shopify theme for small catalogs of considered products. Each piece stands on its own plinth, with a museum-style label at its edge.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Contents</h2>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#theme-settings">Theme settings</a></li>
+      <li><a href="#sections">Sections</a></li>
+      <li><a href="#product-page">Product page</a></li>
+      <li><a href="#cart">Cart</a></li>
+      <li><a href="#search">Search</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#accessibility">Accessibility and languages</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="#release-notes">Release notes</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+
+<!-- ============================================================ -->
+<section id="introduction" aria-labelledby="introduction-title">
+  <h2 id="introduction-title">Introduction</h2>
+  <p>Socle is a Shopify theme for stores that sell a small number of products and want each one to be seen. Every product sits on a mount, a quiet colored surface, with its name, number, and price set beside it like a label in a museum. Because every photograph is shown in the same frame and on the same surface, a catalog shot on different days, in different light, reads as one curated selection.</p>
+  <p>Socle comes in three styles. A style is a starting point: a set of fonts, colors, button shapes, and spacing chosen to suit a kind of store. Shopify also calls styles <em>presets</em>. You can change any setting after you choose a style.</p>
+
+  <div class="table-wrap">
+  <table>
+    <caption class="muted" style="text-align:left; caption-side:top; padding-bottom:0.5rem;">The three Socle styles</caption>
+    <thead>
+      <tr><th scope="col">Style</th><th scope="col">Suits</th><th scope="col">Character</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Socle</strong> (default)</td>
+        <td>Premium home decor, one-of-a-kind pieces</td>
+        <td>Capitalized sans-serif headings with serif details, warm stone and pale blue color schemes, underlined buttons, and a wide page.</td>
+      </tr>
+      <tr>
+        <td><strong>Montage</strong></td>
+        <td>Jewelry and accessories, small catalogs</td>
+        <td>A classic serif paired with a light sans serif, white and near-black color schemes, outlined square buttons, a narrow page, and a trailing cursor.</td>
+      </tr>
+      <tr>
+        <td><strong>Comptoir</strong></td>
+        <td>Premium patisserie and food</td>
+        <td>A display serif with a round sans serif, cream and cocoa color schemes, filled buttons, rounded corners on buttons and images, and larger body text.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="getting-started" aria-labelledby="getting-started-title">
+  <h2 id="getting-started-title">Getting started</h2>
+
+  <h3 id="install">Install Socle</h3>
+  <ol>
+    <li>From your Shopify admin, go to <strong>Online Store &gt; Themes</strong> and open the Shopify Theme Store.</li>
+    <li>Search for Socle and open its page.</li>
+    <li>Choose the style you want to start from: Socle, Montage, or Comptoir.</li>
+    <li>Add the theme to your theme library. It arrives unpublished, so you can set it up and preview it before your customers see it.</li>
+    <li>Select <strong>Customize</strong> to open the theme editor. When you are ready, publish the theme from <strong>Online Store &gt; Themes</strong>.</li>
+  </ol>
+
+  <h3 id="choose-style">Choose a style</h3>
+  <p>Pick the style that is closest to your products, then adjust fonts and colors in <a href="#theme-settings">Theme settings</a>. You can switch to another style later from the theme settings in the theme editor. Switching style replaces your theme settings, such as fonts, colors, and layout, with the new style's values. Duplicate your theme first if you want to keep your current settings.</p>
+
+  <h3 id="menus">Set up your menus</h3>
+  <p>Menus are managed in <strong>Online Store &gt; Navigation</strong> (in newer admins, <strong>Content &gt; Menus</strong>).</p>
+  <ul>
+    <li><strong>Header:</strong> the header uses the menu with the handle <code>main-menu</code> by default. To use another one, open the Header section and change <strong>Menu</strong>. Nested menu items appear as drop-down lists, and you can turn any top-level item into a mega menu (see <a href="#s-header">Header</a>).</li>
+    <li><strong>Footer:</strong> each Menu block in the footer uses the menu with the handle <code>footer</code> by default. Add more Menu blocks to show several columns, each with its own <strong>Heading</strong> and <strong>Menu</strong>.</li>
+    <li><strong>Account panel:</strong> when customer accounts are turned on, the account panel uses Shopify's <code>customer-account-main-menu</code> unless you choose another menu in <strong>Customer account menu</strong>.</li>
+    <li><strong>Search:</strong> you can create a short menu of collections and choose it in the Header section's <strong>Collections to offer</strong>, so the search box suggests them before anything is typed.</li>
+  </ul>
+
+  <h3 id="products">Add products and collections</h3>
+  <p>Add products in <strong>Products</strong> and group them in <strong>Products &gt; Collections</strong>. Then choose collections in the sections that show products, such as <strong>Featured collection</strong>, <strong>Product grid</strong>, or <strong>Product loop</strong>. Socle is designed for small catalogs, so most product sections let you show between 2 and 24 products.</p>
+  <p>A few features read extra product information if you provide it:</p>
+  <ul>
+    <li>Option values linked to colors or patterns in Shopify appear as swatches on product cards, on the product page, and in filters.</li>
+    <li>Products tagged <code>new</code> always show the "New" badge.</li>
+    <li>The <strong>Product details</strong> section and the <strong>Link with drawer</strong> block can be connected to product metafields, so each product shows its own details or questions.</li>
+  </ul>
+
+  <h3 id="images">Prepare your images</h3>
+  <p>Socle normalizes mixed photography. Every product image sits on the <strong>Mount background</strong> color of its color scheme and is shown in a fixed frame, cropped around its focal point. Photographs taken against different backgrounds, at different distances, or with different proportions end up the same size and shape, on the same surface.</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Where</th><th scope="col">Frame</th><th scope="col">Advice</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Product cards</td><td>Portrait, 2:3</td><td>Portrait photos of 2:3 or 3:4 lose the least. Square photos are cropped at the sides.</td></tr>
+      <tr><td>Product page gallery</td><td>Portrait, 3:4; the first image can fill the screen</td><td>Upload images at least 1800 pixels wide so they stay sharp in the full-screen viewer.</td></tr>
+      <tr><td>Hero image</td><td>Fills the window</td><td>Use a landscape photograph at least 3000 pixels wide, and set its focal point.</td></tr>
+      <tr><td>Hero, two panels (object panel)</td><td>Never cropped</td><td>A cut-out object on a plain or transparent background works best.</td></tr>
+      <tr><td>Blog, collections list, articles</td><td>Your choice in <strong>Picture shape</strong></td><td><strong>As uploaded</strong> keeps each picture's own shape; the other options crop all pictures to one shape.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <p><strong>Set a focal point.</strong> In <strong>Content &gt; Files</strong>, or from the image in the theme editor, you can set the focal point of an image. Socle keeps that point in view wherever it crops the picture.</p>
+  </div>
+  <p>Product images with a transparent background (PNG or WebP) sit directly on the mount color, which gives the most even result across a catalog.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="theme-settings" aria-labelledby="theme-settings-title">
+  <h2 id="theme-settings-title">Theme settings</h2>
+  <p>In the theme editor, select the gear icon to open <strong>Theme settings</strong>. These settings apply to the whole store.</p>
+
+  <h3 id="ts-typography">Typography</h3>
+  <dl class="settings">
+    <dt><strong>Primary</strong></dt><dd>The font used for headings, the shop's name, and display text. Choose from the Shopify font library.</dd>
+    <dt><strong>Secondary</strong></dt><dd>Sets captions, numbers, and prices.</dd>
+    <dt><strong>Display size</strong></dt><dd>Scales large headings from 75% to 130%.</dd>
+    <dt><strong>Headings</strong></dt><dd><strong>As typed</strong> or <strong>Capitals</strong>.</dd>
+    <dt><strong>Heading letter spacing</strong> and <strong>Label letter spacing</strong></dt><dd>Measured in hundredths of an em.</dd>
+    <dt><strong>Body size</strong></dt><dd>From 13 to 17 pixels.</dd>
+  </dl>
+
+  <h3 id="ts-layout">Layout</h3>
+  <dl class="settings">
+    <dt><strong>Page width</strong></dt><dd><strong>Narrow</strong> or <strong>Wide</strong>.</dd>
+    <dt><strong>Page margin</strong></dt><dd>The smallest space between your content and the edge of the window.</dd>
+    <dt><strong>Button corners</strong></dt><dd>Rounds buttons, quantity, size, and option boxes. Form fields follow, up to 12 px. The highest values give fully rounded buttons.</dd>
+    <dt><strong>Image corners</strong></dt><dd>Rounds every image framed within the page: product cards, collections, articles, editorial sections, and the cart. Images that run to the edge of the window stay square.</dd>
+    <dt><strong>Vertical rhythm</strong></dt><dd>Scales the space above and below every section, from 70% to 140%.</dd>
+    <dt><strong>Button</strong></dt><dd>The default button look: <strong>Outlined</strong>, <strong>Filled</strong>, or <strong>Underlined</strong>. Many sections let you choose a different look for their own button.</dd>
+  </dl>
+
+  <h3 id="ts-motion">Motion</h3>
+  <p>Visitors who ask their device for less motion see everything in place, without movement.</p>
+  <dl class="settings">
+    <dt><strong>Reveal content on scroll</strong></dt><dd>Sections appear gently as they come into view.</dd>
+    <dt><strong>How content arrives</strong></dt><dd><strong>A fade only</strong>, <strong>A fade, rising slightly</strong>, <strong>A fade, rising</strong>, or <strong>A fade, rising further</strong>.</dd>
+    <dt><strong>Glide between pages</strong></dt><dd>The page fades into the next one while the header stays in place. Browsers that cannot do this simply change page.</dd>
+  </dl>
+
+  <h3 id="ts-cursor">Cursor</h3>
+  <p>Visitors keep their own cursor. This adds a second mark that trails it a beat behind. It is hidden on touch screens and for anyone who has asked for less motion.</p>
+  <dl class="settings">
+    <dt><strong>Add a trailing cursor</strong></dt><dd>Turns the trailing mark on.</dd>
+    <dt><strong>Shape</strong></dt><dd><strong>A ring</strong>, <strong>A dot</strong>, or <strong>A ring and a dot</strong>.</dd>
+    <dt><strong>Size</strong>, <strong>How closely it follows</strong>, and <strong>Color</strong></dt><dd>Adjust the mark. A lower follow value keeps it further behind.</dd>
+    <dt><strong>Invert against the page</strong></dt><dd>Keeps the mark readable on light sections and dark photographs alike. Turn it off to keep the color exactly as chosen.</dd>
+  </dl>
+
+  <h3 id="ts-cards">Product cards</h3>
+  <dl class="settings">
+    <dt><strong>Show "Sold out"</strong></dt><dd>Labels products with no stock left.</dd>
+    <dt><strong>Show a sale badge</strong> and <strong>Sale badge</strong></dt><dd>Shows either <strong>The word "Sale"</strong> or <strong>The discount, as a percentage</strong> when a product has a compare-at price.</dd>
+    <dt><strong>Show "New" for</strong></dt><dd>The number of days after a product is published. A product tagged <code>new</code> always shows it. Set to 0 to hide it.</dd>
+    <dt><strong>Show "Only a few left" from</strong></dt><dd>The stock level at which the badge appears, for products whose inventory Shopify tracks. Set to 0 to hide it.</dd>
+    <dt><strong>Show swatches under the card</strong></dt><dd>For an option whose values are linked to colors or patterns in Shopify. Hovering or tapping a swatch shows its photo.</dd>
+  </dl>
+
+  <h3 id="ts-cart">Cart</h3>
+  <p>These settings apply to both the cart page and the cart drawer.</p>
+  <dl class="settings">
+    <dt><strong>Free shipping from</strong></dt><dd>An amount in your store currency. A bar shows customers how much is left to reach it. Set to 0 to hide the bar. This setting only shows the bar; set up the free shipping rate itself in <strong>Settings &gt; Shipping and delivery</strong>.</dd>
+    <dt><strong>Show an estimated delivery date</strong>, <strong>Earliest, in working days</strong>, and <strong>Latest, in working days</strong></dt><dd>Shows a delivery window counted from today, leaving out weekends.</dd>
+    <dt><strong>Let customers enter a discount code</strong></dt><dd>Adds a discount code field to the cart. Off by default, because customers can also enter codes at checkout.</dd>
+    <dt><strong>First line</strong>, <strong>Second line</strong>, <strong>Third line</strong>, each with an <strong>Icon</strong></dt><dd>Short reassurance lines, such as your returns policy or secure payment. Icons: <strong>Delivery</strong>, <strong>Returns</strong>, <strong>Secure payment</strong>, <strong>Gift</strong>, <strong>Handmade</strong>, <strong>Checkmark</strong>, <strong>Location</strong>.</dd>
+    <dt><strong>Gift wrap product</strong></dt><dd>A product that a checkbox in the cart adds or removes. Leave it empty for no gift wrap. See <a href="#gift-wrap">Gift wrap and gift message</a>.</dd>
+    <dt><strong>Ask for a gift message</strong></dt><dd>Adds a message field in the cart. The message is saved on the order as "Gift message".</dd>
+  </dl>
+
+  <h3 id="ts-search">Search</h3>
+  <dl class="settings">
+    <dt><strong>Popular searches</strong></dt><dd>Search terms separated by commas. They appear in the search box before anything is typed, and when a search finds nothing.</dd>
+  </dl>
+
+  <h3 id="ts-colors">Colors</h3>
+  <p>Socle uses color schemes. Each section and block that has a <strong>Color scheme</strong> setting picks one of them, so you can change a color once and see it everywhere it is used. Each style comes with four schemes, and you can add more. A scheme has these colors:</p>
+  <dl class="settings">
+    <dt><strong>Background</strong> and <strong>Background gradient</strong></dt><dd>The gradient replaces the background color where it is set.</dd>
+    <dt><strong>Text</strong></dt><dd>Body text, headings, and icons.</dd>
+    <dt><strong>Accent</strong></dt><dd>Sets links and the single accent used on a page.</dd>
+    <dt><strong>Mount background</strong> and <strong>Mount text</strong></dt><dd>The surface each product is mounted on, and the text set on it. Choose a mount close to your product photography's background for the most even catalog.</dd>
+    <dt><strong>Button background</strong>, <strong>Button label</strong>, and <strong>Secondary button label</strong></dt><dd>Filled buttons use the background and label colors; outlined and underlined buttons use the secondary label color.</dd>
+    <dt><strong>Shadow</strong></dt><dd>The color of shadows.</dd>
+  </dl>
+  <div class="note"><p>Keep at least a 4.5:1 contrast between <strong>Text</strong> and <strong>Background</strong>, and between <strong>Mount text</strong> and <strong>Mount background</strong>, so text stays readable for everyone. The schemes included with each style meet this ratio.</p></div>
+
+  <h3 id="ts-branding">Branding</h3>
+  <dl class="settings">
+    <dt><strong>Favicon</strong></dt><dd>The small icon shown in browser tabs. A 32 x 32 pixel PNG is recommended.</dd>
+  </dl>
+  <p>Add your logo in the <a href="#s-header">Header</a> section.</p>
+
+  <h3 id="ts-cookie">Cookie banner</h3>
+  <p>A card in the corner of the screen, in the theme's colors and fonts, shown where Shopify says consent is needed. It offers Accept, Decline, and a link to your privacy policy.</p>
+  <div class="note"><p>Before you turn it on, go to <strong>Settings &gt; Customer privacy &gt; Cookie banner</strong> and choose to remove Shopify's cookie banner while keeping your regions. Otherwise visitors would see two banners.</p></div>
+  <dl class="settings">
+    <dt><strong>Use the theme's cookie banner</strong></dt><dd>Turns the banner on.</dd>
+    <dt><strong>Heading</strong>, <strong>Text</strong>, and <strong>Color scheme</strong></dt><dd>Leave the heading and text empty to use the theme's translated wording.</dd>
+  </dl>
+
+  <h3 id="ts-social">Social accounts</h3>
+  <p>Add links for <strong>Instagram</strong>, <strong>Facebook</strong>, <strong>Pinterest</strong>, <strong>TikTok</strong>, <strong>YouTube</strong>, and <strong>LinkedIn</strong>. Icons appear wherever the theme shows your social accounts, such as the footer and the password page. Leave a field empty to hide that icon.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="sections" aria-labelledby="sections-title">
+  <h2 id="sections-title">Sections</h2>
+  <p>Sections are the building blocks of each page. In the theme editor, select <strong>Add section</strong> to add one, then drag it to reorder. Sections are grouped below by where you will usually find them.</p>
+
+  <div class="note">
+    <p><strong>Settings most sections share.</strong> Unless noted, every section has:</p>
+    <ul>
+      <li><strong>Space above and below</strong>: <strong>None</strong>, <strong>Tight</strong>, <strong>Normal</strong>, or <strong>Generous</strong>. It scales this section's own space; the <strong>Vertical rhythm</strong> theme setting still decides what normal means. Sections that run edge to edge start at <strong>None</strong>.</li>
+      <li>A <strong>Rules</strong> group: <strong>Rule above and below</strong> (<strong>None</strong>, <strong>Above</strong>, <strong>Below</strong>, <strong>Above and below</strong>), <strong>Rule color</strong> (taken from the section's color scheme), and <strong>Rule weight</strong> (<strong>Hairline</strong>, <strong>Medium</strong>, <strong>Thick</strong>).</li>
+      <li><strong>Color scheme</strong>.</li>
+      <li>Where a section has a button: <strong>Button label</strong>, <strong>Button link</strong>, and <strong>Button</strong> (<strong>Filled</strong>, <strong>Outlined</strong>, or <strong>Underlined</strong>).</li>
+    </ul>
+    <p>Text fields described as "Leave this blank to keep the theme's own wording" use the theme's translated wording when empty.</p>
+  </div>
+
+  <h3 id="sections-header-footer">Header, footer, and overlays</h3>
+
+  <div class="section-entry" id="s-header">
+    <h4>Header</h4>
+    <p>The top of every page: your logo or shop name, the main menu, search, the account panel, and the cart. On phones the menu opens in a drawer, which also holds the country and language selectors when your store sells in several markets.</p>
+    <dl class="settings">
+      <dt><strong>Logo</strong> and <strong>Logo width</strong></dt><dd>Leave the logo empty to show the shop's name instead.</dd>
+      <dt><strong>Menu</strong></dt><dd>Uses <code>main-menu</code> by default.</dd>
+      <dt><strong>Customer account menu</strong></dt><dd>The menu in the account panel. Left empty, it uses the customer account main menu, with Orders and Profile.</dd>
+      <dt><strong>How wide the row runs</strong> and <strong>Margin at the sides</strong></dt><dd>Keep the header to <strong>The page's width</strong> or run it across <strong>The whole window</strong> with its own side margin.</dd>
+      <dt><strong>Header row</strong></dt><dd><strong>Name centered</strong>, <strong>Name on the left</strong>, or <strong>Menu in the corner</strong>, where the menu stacks top left, the tools top right, and the name is centered beneath them.</dd>
+      <dt><strong>The shop's name</strong> and <strong>Name size</strong></dt><dd>When there is no logo, set the name in <strong>Small capitals</strong> or as a <strong>Wordmark</strong> in the primary font.</dd>
+      <dt><strong>Collections to offer</strong> and <strong>Products to offer</strong></dt><dd>A menu of collections, and the first four products of a collection, shown in the search box before anything is typed.</dd>
+    </dl>
+    <p><strong>Mega menu block.</strong> Add a Mega menu block to turn a top-level menu item into a large panel.</p>
+    <dl class="settings">
+      <dt><strong>The menu entry it belongs to</strong></dt><dd>Type the menu item exactly as it appears in the header, for example Shop.</dd>
+      <dt><strong>Arrangement</strong></dt><dd><strong>Columns, with pictures beside</strong>, <strong>A row of pictures</strong>, or <strong>One list, one picture</strong>.</dd>
+      <dt><strong>The links</strong></dt><dd>Leave empty to use the item's own sub-menu.</dd>
+      <dt><strong>First image</strong>, <strong>First caption</strong>, <strong>First link</strong>, and the same for the second</dt><dd>A row of pictures takes each picture from the collection its link points to; these two images stand in when it cannot.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-footer">
+    <h4>Footer</h4>
+    <p>The bottom of every page: menus, text, a newsletter sign-up, payment icons, and your name or mark set very large. The footer can sit on a background photograph.</p>
+    <dl class="settings">
+      <dt><strong>Background picture</strong>, <strong>Margin around the panel</strong>, <strong>Where the panel sits</strong>, and <strong>Band of picture</strong></dt><dd>Leave the picture empty for a plain footer. With a picture, the footer content sits on a panel and the photograph shows around it.</dd>
+      <dt><strong>Picture</strong>, <strong>How wide</strong>, <strong>How far past the edge</strong>, and <strong>Where it sits</strong></dt><dd>A large mark at the foot of the page, such as your logo. A PNG with no background works best. It can be pulled down so the panel's edge crops it.</dd>
+      <dt><strong>Credits</strong></dt><dd>A line for your photographer, studio, or anyone else you want to credit, beside the copyright.</dd>
+      <dt><strong>Show the newsletter</strong>, <strong>Show payment icons</strong>, and <strong>Show the Follow on Shop button</strong></dt><dd>The newsletter also needs a Newsletter block in the footer.</dd>
+    </dl>
+    <p><strong>Blocks:</strong> <strong>Menu</strong> (<strong>Heading</strong>, <strong>Menu</strong>, which uses <code>footer</code> by default), <strong>Text</strong> (<strong>Heading</strong>, <strong>Text</strong>), and <strong>Newsletter</strong> (<strong>Heading</strong>, <strong>Text</strong>; one per footer). Newsletter sign-ups are saved as customers who accept email marketing.</p>
+  </div>
+
+  <div class="section-entry" id="s-welcome-popup">
+    <h4>Welcome popup</h4>
+    <p class="meta">Available in the Overlays area of the theme editor.</p>
+    <p>A card that appears at the side of the page after a few seconds and invites visitors to join your mailing list. Once someone leaves their address, it never comes back for them.</p>
+    <dl class="settings">
+      <dt><strong>Side of the page</strong></dt><dd><strong>Left</strong> or <strong>Right</strong>.</dd>
+      <dt><strong>Heading</strong>, <strong>Text</strong>, <strong>Button label</strong>, and <strong>Image</strong></dt><dd>The content of the card.</dd>
+      <dt><strong>Appears after</strong></dt><dd>A delay from 0 to 30 seconds.</dd>
+      <dt><strong>Comes back after being closed</strong></dt><dd>The number of days before it shows again to someone who closed it.</dd>
+      <dt><strong>Show on phones</strong></dt><dd>Turn off to show it on larger screens only.</dd>
+    </dl>
+  </div>
+
+  <h3 id="sections-content">Sections for any page</h3>
+  <p>You can add these sections to your home page and to any other template.</p>
+
+  <div class="section-entry" id="s-hero-image">
+    <h4>Hero image</h4>
+    <p>A photograph that fills the window, with a heading, a short text, and a button at its foot.</p>
+    <dl class="settings">
+      <dt><strong>Image</strong>, <strong>Height</strong>, <strong>Margin around the picture</strong>, and <strong>Corner radius</strong></dt><dd>Height is the share of the window the section fills.</dd>
+      <dt><strong>Run behind the menu</strong></dt><dd>When the hero is the first section on the page, the header floats over the picture.</dd>
+      <dt><strong>Logo</strong> and <strong>Logo width</strong></dt><dd>An optional logo in the middle of the picture.</dd>
+      <dt><strong>Kicker</strong>, <strong>Heading</strong>, <strong>Text</strong>, <strong>Text position</strong>, and <strong>Text color</strong></dt><dd>Words at the bottom left or bottom right.</dd>
+      <dt><strong>Overlay color</strong> and <strong>Overlay strength</strong></dt><dd>Darkens the picture so the words stay readable. At zero the photograph is left alone.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-hero-pair">
+    <h4>Hero, two panels</h4>
+    <p>Two panels side by side: an object shown whole on a plain colored panel, and a photograph that fills its panel.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong>, <strong>Height</strong>, <strong>Margin around the picture</strong>, <strong>Space between the panels</strong>, and <strong>Corner radius</strong></dt><dd>At 100% height, the header and the section fill the first screen exactly.</dd>
+      <dt><strong>Width of the object panel</strong></dt><dd><strong>The same as the photograph</strong>, <strong>Narrower</strong>, or <strong>Wider</strong>.</dd>
+      <dt>The object panel: <strong>Image</strong>, <strong>Panel color</strong>, <strong>Space around the object</strong></dt><dd>The image is never cropped, so a cut-out on a plain background works best.</dd>
+      <dt>The photograph: <strong>Image</strong></dt><dd>Fills its panel and is cropped to fit around its focal point.</dd>
+      <dt><strong>Caption</strong></dt><dd>A few lines under the panels, with the button.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-product-loop">
+    <h4>Product loop</h4>
+    <p>A band of mounted products that scrolls sideways, coupled with a column of their names that scrolls up in step, so the label leaves the mount and travels with it. Customers can pause it at any time.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong></dt><dd>The section title.</dd>
+      <dt><strong>Plates show</strong></dt><dd><strong>Products from a collection</strong> or <strong>Images you choose</strong> (added as Plate blocks).</dd>
+      <dt><strong>Captions show</strong></dt><dd><strong>Product names</strong> or <strong>Text you write</strong>, taken from the Plate blocks in order.</dd>
+      <dt><strong>Collection</strong> and <strong>Products to show</strong></dt><dd>Keep the count low on large catalogs: the band is repeated to make the loop seamless.</dd>
+      <dt><strong>Mount width</strong>, <strong>Space between pictures</strong>, <strong>Column position</strong>, and <strong>Show prices</strong></dt><dd>Adjust the plates and the column of names.</dd>
+      <dt><strong>Run behind the menu</strong></dt><dd>When this is the first section, the header floats over it.</dd>
+      <dt><strong>Scroll automatically</strong> and <strong>Scroll speed</strong></dt><dd>Speed is in pixels per second.</dd>
+    </dl>
+    <p><strong>Plate block:</strong> <strong>Image</strong>, <strong>Caption</strong>, <strong>Note under the caption</strong>, <strong>Link</strong>.</p>
+  </div>
+
+  <div class="section-entry" id="s-featured-collection">
+    <h4>Featured collection</h4>
+    <p>A collection presented with its name and description beside a sliding row of its products.</p>
+    <dl class="settings">
+      <dt><strong>Collection</strong>, <strong>Heading</strong>, and <strong>Text</strong></dt><dd>Leave the heading and text blank to use the collection's name and description.</dd>
+      <dt><strong>Products to show</strong> and <strong>Card width</strong></dt><dd>Up to 24 products.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-product-grid">
+    <h4>Product grid</h4>
+    <p>The products of a collection in a grid.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong>, <strong>Collection</strong>, <strong>Products to show</strong>, and <strong>Columns</strong></dt><dd>From two to five columns.</dd>
+      <dt><strong>Grid style</strong></dt><dd><strong>Classic grid</strong>, <strong>Grid with collection cards</strong>, or <strong>Detailed table</strong>.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-product-table">
+    <h4>Product schedule</h4>
+    <p>A list of products as a table, one line per product, with columns you choose. Useful for a schedule of pieces for a room, a project, or an order form.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong> and <strong>Lines at the right of the title</strong></dt><dd>Small lines of text beside the title, one per line.</dd>
+      <dt><strong>Collection</strong> and <strong>Products to show</strong></dt><dd>Up to 40 products.</dd>
+      <dt><strong>Thumbnail width</strong>, <strong>Open the photograph on hover</strong>, and <strong>How large it opens</strong></dt><dd>The photograph of the line being read grows over the lines around it.</dd>
+      <dt><strong>Show a total</strong></dt><dd>Adds up the prices of the products shown.</dd>
+    </dl>
+    <p><strong>Column block:</strong> <strong>Column heading</strong>, <strong>What it shows</strong> (photograph, title, vendor, product type, SKU, price, compare-at price, availability, description, an option's values, a metafield, or a link), <strong>Option name</strong>, <strong>Metafield namespace</strong>, <strong>Metafield key</strong>, <strong>Link text</strong>, and <strong>Alignment</strong>.</p>
+  </div>
+
+  <div class="section-entry" id="s-all-products">
+    <h4>All products</h4>
+    <p>Every product, grouped by collection, each collection opened by its own card.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong> and <strong>Collections to show</strong></dt><dd><strong>Every collection</strong>, or <strong>Only the collections you choose</strong> with Collection blocks.</dd>
+      <dt><strong>Products per collection</strong> and <strong>Columns</strong></dt><dd>Up to 24 products per collection.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-image-collections">
+    <h4>Image and collections</h4>
+    <p>A large picture with words and a button, held in view while rows of products from several collections scroll beside it.</p>
+    <dl class="settings">
+      <dt><strong>Image</strong>, <strong>Image position</strong>, and <strong>Keep the image in view while scrolling</strong></dt><dd>The picture stays in place on large screens.</dd>
+      <dt><strong>Kicker</strong>, <strong>Heading</strong>, <strong>Text</strong>, <strong>Text vertical position</strong>, <strong>Alignment</strong>, and <strong>Text color</strong></dt><dd>Words set over the picture.</dd>
+      <dt><strong>Overlay color</strong> and <strong>Overlay strength</strong></dt><dd>Keeps the words readable.</dd>
+      <dt><strong>Products shown at a time</strong></dt><dd>One to three cards per row.</dd>
+    </dl>
+    <p><strong>Collection block:</strong> <strong>Collection</strong>, <strong>Heading</strong>, <strong>Link the title to the collection</strong>, <strong>Products to show</strong>.</p>
+  </div>
+
+  <div class="section-entry" id="s-image-with-text">
+    <h4>Image with text</h4>
+    <p>One picture and a justified text of the same width beside it, with a button.</p>
+    <dl class="settings">
+      <dt><strong>Image</strong>, <strong>Text position</strong>, <strong>Heading</strong>, and <strong>Text</strong></dt><dd>Text goes to the left or the right of the image.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-editorial-columns">
+    <h4>Editorial columns</h4>
+    <p>A picture that fills one half of the section, and a heading and text at the foot of the other.</p>
+    <dl class="settings">
+      <dt><strong>Section height</strong></dt><dd><strong>A third of the window</strong>, <strong>Half the window</strong>, or <strong>The whole window</strong>. It grows if the words need more room.</dd>
+      <dt><strong>Image</strong>, <strong>Image position</strong>, <strong>Image to the edge of the window</strong>, and <strong>Image link</strong></dt><dd>Without the edge option, the image keeps the page margin.</dd>
+      <dt><strong>Vertical text</strong></dt><dd>A short line set upright in the top corner, on the side away from the picture.</dd>
+      <dt><strong>Heading</strong> and <strong>Text</strong></dt><dd>The text is justified and hyphenated.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-editorial-statement">
+    <h4>Editorial statement</h4>
+    <p>A large heading across the page, a small picture, and one passage of text that flows over two columns.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong>, <strong>Image</strong>, and <strong>Text</strong></dt><dd>The text fills the left column first and runs into the right one only when it is longer.</dd>
+      <dt><strong>Lines before the second column</strong></dt><dd>How tall each column runs.</dd>
+      <dt><strong>Display weight</strong></dt><dd><strong>Regular</strong> or <strong>Light</strong>. Light only shows on font families that include a light weight.</dd>
+      <dt><strong>Justify the heading</strong>, <strong>Heading in capitals</strong>, and <strong>Columns in capitals</strong></dt><dd>Typographic options.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-editorial-spread">
+    <h4>Editorial spread</h4>
+    <p>Two pictures across the top and words below, laid out like a magazine spread, with open space between them.</p>
+    <dl class="settings">
+      <dt><strong>Height</strong>, <strong>Height of the pictures</strong>, <strong>Which picture is wider</strong>, and <strong>Space between the panels</strong></dt><dd>The layout works best at full height.</dd>
+      <dt><strong>First image</strong> and <strong>Second image</strong></dt><dd>The two pictures.</dd>
+      <dt><strong>Heading</strong>, <strong>Second line</strong>, <strong>Third line</strong>, <strong>Credit</strong>, and <strong>Text</strong></dt><dd>The third line is set in italics.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-editorial-gallery">
+    <h4>Editorial gallery</h4>
+    <p>A column of words that holds still while a column of pictures scrolls past it.</p>
+    <dl class="settings">
+      <dt><strong>Picture height</strong></dt><dd>Taller photographs are cropped to this height rather than shrunk.</dd>
+      <dt><strong>Text position</strong></dt><dd><strong>Left column</strong> or <strong>Right column</strong>.</dd>
+    </dl>
+    <p><strong>Blocks:</strong> <strong>Text</strong> (<strong>Heading</strong>, <strong>Text</strong>, and a button) and <strong>Image</strong> (<strong>Image</strong>, <strong>Caption</strong>, <strong>Link</strong>).</p>
+  </div>
+
+  <div class="section-entry" id="s-five-images">
+    <h4>Five images</h4>
+    <p>Five pictures in a fixed arrangement, with a line of text set upright beside them.</p>
+    <dl class="settings">
+      <dt><strong>Vertical text</strong></dt><dd>The upright line.</dd>
+      <dt><strong>First image</strong> to <strong>Fifth image</strong>, each with a <strong>Caption</strong></dt><dd>The five pictures.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-centered-image">
+    <h4>Centered image</h4>
+    <p>One small picture, centered and kept in its own proportions, with a caption.</p>
+    <dl class="settings">
+      <dt><strong>Image</strong>, <strong>Image width</strong>, <strong>Caption</strong>, and <strong>Link</strong></dt><dd>Width from 120 to 440 pixels.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-story-chapters">
+    <h4>Story in chapters</h4>
+    <p>A long story told in chapters, each with its own heading, text, and pictures, revealed as the page scrolls.</p>
+    <dl class="settings">
+      <dt><strong>Height of each chapter</strong></dt><dd>A share of the window height. Taller chapters stay on screen longer.</dd>
+      <dt><strong>Number the chapters</strong>, <strong>Headings in italics</strong>, and <strong>Move the pictures as the page scrolls</strong></dt><dd>Presentation options.</dd>
+    </dl>
+    <p><strong>Chapter block:</strong> <strong>Heading</strong>, <strong>Text</strong>, a button, <strong>Arrangement of the pictures</strong> (<strong>One picture, tilted, on the left</strong>, <strong>One portrait on the left</strong>, <strong>Two portraits on the right</strong>, <strong>One small picture on the right</strong>), <strong>First image</strong>, and <strong>Second image</strong>.</p>
+  </div>
+
+  <div class="section-entry" id="s-latest-articles">
+    <h4>Latest articles</h4>
+    <p>The most recent articles from a blog.</p>
+    <dl class="settings">
+      <dt><strong>Blog</strong></dt><dd>Leave empty to use the blog the main menu leads to.</dd>
+      <dt><strong>Heading</strong>, <strong>Articles</strong>, <strong>Columns</strong>, and <strong>Picture shape</strong></dt><dd>Two to eight articles.</dd>
+      <dt><strong>Show the image</strong>, <strong>Show the date</strong>, <strong>Show the excerpt</strong>, <strong>Show a link to all articles</strong>, and <strong>Link text</strong></dt><dd>What each card shows.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-recently-viewed">
+    <h4>Recently viewed</h4>
+    <p>The products a visitor has looked at most recently, remembered in their browser.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong>, <strong>Products to show</strong>, and <strong>Columns</strong></dt><dd>Two to eight products.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-faq">
+    <h4>FAQ</h4>
+    <p>Questions that open on their answers, optionally grouped into themes with an index at the side.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong> and <strong>Layout</strong></dt><dd><strong>Index of themes on the side</strong> or <strong>A single column</strong>. Without Theme blocks, the questions take the whole width.</dd>
+      <dt><strong>One answer open at a time</strong> and <strong>Open the first answer</strong></dt><dd>How the answers open.</dd>
+      <dt><strong>Show the questions to search engines</strong></dt><dd>Adds FAQ structured data, so search engines can read the answers.</dd>
+    </dl>
+    <p><strong>Blocks:</strong> <strong>Theme</strong> (<strong>Heading</strong>; starts a group of questions) and <strong>Question</strong> (<strong>Question</strong>, <strong>Answer</strong>).</p>
+  </div>
+
+  <div class="section-entry" id="s-addresses">
+    <h4>Addresses</h4>
+    <p>Your shops or showrooms, each with its address, opening hours, contact details, and a map or photograph.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong>, <strong>Text</strong>, and <strong>Addresses per row</strong></dt><dd>One to four addresses per row.</dd>
+      <dt><strong>Map shape</strong>, <strong>Map in grays</strong>, and <strong>Load the map only when asked</strong></dt><dd>With the last option, nothing is loaded from Google, and no cookie is set, until the visitor selects Show the map.</dd>
+    </dl>
+    <p><strong>Address block:</strong> <strong>Name</strong>, <strong>Address</strong>, <strong>Opening hours</strong>, <strong>Opening hours, day by day</strong> (one line per day or range, for example <code>Tue–Sat 11:00–19:00</code>; the section then shows whether the shop is open now, in your store's time zone), <strong>Telephone</strong>, <strong>Email</strong>, <strong>Above the address</strong> (<strong>A map</strong>, <strong>A photograph</strong>, <strong>Nothing</strong>), <strong>Image</strong>, and <strong>Show a directions link</strong>.</p>
+  </div>
+
+  <div class="section-entry" id="s-separator">
+    <h4>Separator</h4>
+    <p>A drawn shape, such as a wave or an arch, that lets one section run into the next. It takes the colors of the section's color scheme above the shape and the <strong>Color below</strong> scheme beneath it.</p>
+    <dl class="settings">
+      <dt><strong>Shape</strong></dt><dd><strong>Wave</strong>, <strong>Swell</strong>, <strong>Arch</strong>, <strong>Slant</strong>, <strong>Chevron</strong>, <strong>Teeth</strong>, <strong>Ripple</strong>, or <strong>Scallop</strong>.</dd>
+      <dt><strong>Height</strong>, <strong>Edge to edge</strong>, <strong>Point it upward</strong>, and <strong>Mirror it</strong></dt><dd>A taller separator makes a deeper curve.</dd>
+      <dt><strong>Color below</strong></dt><dd>Choose the color scheme of the section that follows.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-custom-section">
+    <h4>Custom section</h4>
+    <p>An empty section you fill with blocks: headings, text, and groups of blocks arranged in rows or columns.</p>
+    <dl class="settings">
+      <dt><strong>Background</strong></dt><dd>An optional background picture.</dd>
+    </dl>
+    <p><strong>Blocks:</strong> <strong>Text</strong> (<strong>Text</strong>, <strong>Text style</strong>: <strong>Title</strong>, <strong>Subtitle</strong>, or <strong>Normal text</strong>, and <strong>Alignment</strong>) and <strong>Group</strong>, added as a <strong>Column</strong> or a <strong>Row</strong> (<strong>Layout direction</strong>, <strong>Alignment</strong>, <strong>Padding</strong>). Groups can hold other blocks, including other groups.</p>
+  </div>
+
+  <div class="section-entry" id="s-custom-liquid">
+    <h4>Custom Liquid</h4>
+    <p>A place for your own Liquid or HTML, for embeds or anything no other section covers. See <a href="#apps">Apps</a>.</p>
+    <dl class="settings">
+      <dt><strong>Liquid</strong></dt><dd>Your code.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-feature-label">
+    <h4>Feature label</h4>
+    <p>A numbered label that introduces the section after it: a number, a name, and one line on what it does. Useful on long pages, such as a page that presents your services, with a menu that jumps to each part.</p>
+    <dl class="settings">
+      <dt><strong>Number</strong>, <strong>Section name</strong>, <strong>One line</strong>, and <strong>Number of settings</strong></dt><dd>The words shown in the label.</dd>
+      <dt><strong>Anchor</strong></dt><dd>The word a menu link lands on, after the # in the address.</dd>
+      <dt><strong>Button</strong></dt><dd><strong>None</strong>, <strong>A link</strong>, <strong>Opens the welcome popup</strong>, or <strong>Opens the mega menu</strong>. A button that opens something hides itself when that thing is not on the page.</dd>
+      <dt><strong>Air around</strong></dt><dd>The space around the label.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-featured-product">
+    <h4>Featured product</h4>
+    <p>A complete product presentation, with gallery and buy buttons, on any page. It has the same settings and blocks as the <a href="#product-page">Product</a> section, except the sticky add to cart bar. Choose the product in <strong>Product</strong>.</p>
+  </div>
+
+  <h3 id="sections-product">Product pages</h3>
+
+  <div class="section-entry" id="s-product">
+    <h4>Product</h4>
+    <p>The main section of the product page: gallery, title, price, options, buy buttons, and information. See <a href="#product-page">Product page</a> for every setting and block.</p>
+  </div>
+
+  <div class="section-entry" id="s-recommendations">
+    <h4>Recommendations</h4>
+    <p>Products suggested by Shopify for the product being viewed. The product template includes two by default, one of each kind.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong></dt><dd>Leave blank to use the theme's own wording.</dd>
+      <dt><strong>Which suggestions</strong></dt><dd><strong>Similar</strong> products, or products that <strong>Goes with</strong> this one. Complementary products are set in the Shopify Search &amp; Discovery app.</dd>
+      <dt><strong>Products to show</strong> and <strong>Columns</strong></dt><dd>Two to ten products.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-product-details">
+    <h4>Product details</h4>
+    <p class="meta">Product templates only.</p>
+    <p>A list of details, such as material, dimensions, or origin, beside or under a heading.</p>
+    <dl class="settings">
+      <dt><strong>Layout</strong>, <strong>Heading</strong>, and <strong>Text</strong></dt><dd><strong>Heading beside the list</strong> or <strong>Heading above the list</strong>.</dd>
+    </dl>
+    <p><strong>Detail block:</strong> <strong>Name</strong> and <strong>Value</strong>. Connect the value to a product metafield to show each product its own value. Empty lines are not shown.</p>
+  </div>
+
+  <div class="section-entry" id="s-product-story">
+    <h4>Product story</h4>
+    <p class="meta">Product templates only. Two starting points: the material, and the maker.</p>
+    <p>A picture and a short story beside it, about a material, a maker, or a technique.</p>
+    <dl class="settings">
+      <dt><strong>Image</strong> and <strong>Without an image, use the product photo</strong></dt><dd>Without a chosen image, the section uses the product's <strong>First</strong>, <strong>Second</strong>, or <strong>Last</strong> photo, so each product tells its own story.</dd>
+      <dt><strong>Image position</strong> and <strong>Picture shape</strong></dt><dd><strong>Portrait</strong>, <strong>Square</strong>, or <strong>Landscape</strong>.</dd>
+      <dt><strong>Small heading</strong>, <strong>Heading</strong>, <strong>Text</strong>, <strong>Link text</strong>, and <strong>Link</strong></dt><dd>The story.</dd>
+    </dl>
+  </div>
+
+  <h3 id="sections-collection">Collection pages</h3>
+
+  <div class="section-entry" id="s-collection">
+    <h4>Collection</h4>
+    <p>The products of a collection, with filters, sorting, and pagination. Filters come from the Shopify Search &amp; Discovery app; filters set to show swatches display them.</p>
+    <dl class="settings">
+      <dt><strong>Collection title</strong></dt><dd><strong>Above the grid</strong>, or <strong>First card of the grid</strong>, where the title, description, and number of products sit in a framed card the size of a product, on the first page.</dd>
+      <dt>Title card: <strong>Heading</strong>, <strong>Text</strong>, <strong>Card style</strong>, and <strong>Color scheme</strong></dt><dd><strong>Outline</strong> or <strong>Background</strong>.</dd>
+      <dt><strong>Show the description</strong>, <strong>Show the image</strong>, and <strong>Show the filters</strong></dt><dd>What appears with the collection.</dd>
+      <dt><strong>Grid style</strong></dt><dd><strong>Classic grid</strong>, <strong>Grid with collection cards</strong>, or <strong>Detailed table</strong>.</dd>
+      <dt><strong>Columns</strong>, <strong>Products per page</strong>, and <strong>Products per collection</strong></dt><dd>Products per collection applies to the grid with collection cards on the all-products page.</dd>
+      <dt><strong>After the first page</strong></dt><dd><strong>Page numbers</strong>, <strong>Load more button</strong>, or <strong>Infinite scroll</strong>. Infinite scroll loads three pages, then shows the button so the footer stays within reach.</dd>
+    </dl>
+    <p><strong>Editorial tile block:</strong> a picture and words placed among the products. <strong>Image</strong>, <strong>Heading</strong>, <strong>Text</strong>, <strong>Link</strong>, <strong>Button label</strong>, <strong>Before product</strong> (its position on the first page), <strong>Width</strong> (one or two columns), <strong>Text position</strong>, and <strong>Color scheme</strong>.</p>
+  </div>
+
+  <div class="section-entry" id="s-collections">
+    <h4>Collections</h4>
+    <p>The page that lists all your collections.</p>
+    <dl class="settings">
+      <dt><strong>Columns</strong>, <strong>Per page</strong>, <strong>Alignment</strong>, and <strong>Picture shape</strong></dt><dd>Layout of the list.</dd>
+      <dt><strong>Heading</strong>, <strong>Show the page title</strong>, <strong>Text</strong>, <strong>Show how many products</strong>, and <strong>Show the description</strong></dt><dd>What each collection card shows.</dd>
+    </dl>
+  </div>
+
+  <h3 id="sections-cart">Cart</h3>
+  <p>The <a href="#s-cart">Cart</a> and <a href="#s-cart-drawer">Cart drawer</a> sections are described in <a href="#cart">Cart</a>.</p>
+
+  <h3 id="sections-search">Search</h3>
+  <p>The <a href="#s-search">Search</a> section is described in <a href="#search">Search</a>.</p>
+
+  <h3 id="sections-blog">Blog and articles</h3>
+
+  <div class="section-entry" id="s-blog">
+    <h4>Blog</h4>
+    <p>The list of articles in a blog, with categories built from article tags.</p>
+    <dl class="settings">
+      <dt><strong>Columns</strong>, <strong>Per page</strong>, <strong>Alignment</strong>, and <strong>Picture shape</strong></dt><dd>Below large screens the grid falls to two columns, then to one.</dd>
+      <dt><strong>Heading</strong>, <strong>Show the page title</strong>, and <strong>Text</strong></dt><dd>Leave the heading blank to use the blog's name.</dd>
+      <dt><strong>Show the categories</strong></dt><dd>Filters by article tag.</dd>
+      <dt><strong>Show the image</strong>, <strong>Show the date</strong>, <strong>Show the excerpt</strong>, <strong>Excerpt length</strong>, <strong>Show a read-more line</strong>, and <strong>Read-more text</strong></dt><dd>What each card shows. The article's own excerpt is used when it has one.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-article">
+    <h4>Article</h4>
+    <p>A single article, set for comfortable reading, with an optional table of contents, reading progress line, and the products it mentions.</p>
+    <dl class="settings">
+      <dt><strong>Alignment</strong>, <strong>Reading width</strong>, and <strong>Reading size</strong></dt><dd>Reading width is measured in characters, so the line length follows your font.</dd>
+      <dt><strong>Opening</strong> and <strong>Picture shape</strong></dt><dd><strong>Picture beside the title</strong> or <strong>Picture under the title</strong>.</dd>
+      <dt><strong>Show the date</strong>, <strong>Show the reading time</strong>, <strong>Show the author</strong>, <strong>Show the tags</strong>, <strong>Show the image</strong>, <strong>Show the previous and next articles</strong>, and <strong>Show a link back to the journal</strong></dt><dd>What surrounds the text.</dd>
+      <dt><strong>Show a reading line at the top</strong>, <strong>Show the contents</strong>, and <strong>Open with a drop cap</strong></dt><dd>The contents are built from the article's headings when it has three or more.</dd>
+      <dt><strong>Show the pieces in the article</strong> and <strong>Heading</strong></dt><dd>Up to four products, taken from the article's <code>custom.products</code> metafield, or else from the products its text links to.</dd>
+      <dt><strong>Show share links</strong>, <strong>Share links</strong>, and <strong>Link text</strong></dt><dd>Share links go <strong>Under the title</strong> or <strong>At the end of the article</strong>. Link text sets the wording of the link back to the blog.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-further-reading">
+    <h4>Further reading</h4>
+    <p class="meta">Article templates only.</p>
+    <p>Other articles from the same blog, at the foot of an article.</p>
+    <dl class="settings">
+      <dt><strong>Heading</strong>, <strong>Articles</strong>, and <strong>Picture shape</strong></dt><dd>Two to four articles.</dd>
+      <dt><strong>Show the image</strong>, <strong>Show the date</strong>, <strong>Show the excerpt</strong>, and <strong>Show a link to all articles</strong></dt><dd>What each card shows.</dd>
+    </dl>
+  </div>
+
+  <h3 id="sections-pages">Pages</h3>
+
+  <div class="section-entry" id="s-page">
+    <h4>Page</h4>
+    <p>The content of a standard page, written in <strong>Online Store &gt; Pages</strong>.</p>
+    <dl class="settings">
+      <dt><strong>Show the page title</strong>, <strong>Alignment</strong>, and <strong>Reading width</strong></dt><dd>Reading width is measured in characters.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-contact">
+    <h4>Contact</h4>
+    <p>A contact form with subjects, other ways to reach you, and an optional map. Messages arrive at your store's email address.</p>
+    <dl class="settings">
+      <dt><strong>Show a map</strong>, <strong>Address on the map</strong>, <strong>Map shape</strong>, <strong>Map in grays</strong>, and <strong>Load the map only when asked</strong></dt><dd>Leave the address blank to use the address in your Shopify settings.</dd>
+      <dt><strong>Subjects</strong></dt><dd>One per line. Leave empty for no subject field. A link can choose a subject, for example <code>/pages/contact?topic=Press</code>.</dd>
+      <dt><strong>Subject that asks for an order number</strong></dt><dd>Must match one of the subjects exactly.</dd>
+      <dt><strong>Usual reply time</strong></dt><dd>A line shown with the form.</dd>
+      <dt><strong>Show other ways to reach you</strong>, <strong>Email</strong>, <strong>Telephone</strong>, <strong>WhatsApp number</strong>, and <strong>Instagram</strong></dt><dd>Email defaults to your store email; Instagram defaults to the link in Theme settings.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-404">
+    <h4>Not found</h4>
+    <p>The page shown when an address does not exist, with ways back into your store: search, a few links, and a few products.</p>
+    <dl class="settings">
+      <dt><strong>Layout</strong>, <strong>Image</strong>, <strong>Text color</strong>, <strong>Overlay color</strong>, and <strong>Overlay strength</strong></dt><dd><strong>The words alone</strong>, <strong>A picture beside the words</strong>, or <strong>A picture behind the words</strong>.</dd>
+      <dt><strong>Small label above</strong>, <strong>Set the code very large</strong>, <strong>Heading</strong>, <strong>Text</strong>, and <strong>Alignment</strong></dt><dd>Leave a field empty to keep the theme's translated wording.</dd>
+      <dt><strong>Show the button</strong>, <strong>Button label</strong>, <strong>Link</strong>, and <strong>Button</strong></dt><dd>The way back.</dd>
+      <dt><strong>Show the search field</strong>, <strong>Menu</strong>, <strong>Collection</strong>, <strong>Heading</strong>, and <strong>Products to show</strong></dt><dd>A few links and products for visitors who came looking for something.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-password">
+    <h4>Password</h4>
+    <p>The page visitors see while your store is password protected: your logo, a message, a newsletter sign-up, and the password field behind a discreet link.</p>
+    <dl class="settings">
+      <dt><strong>Layout</strong>, <strong>Image</strong>, <strong>Alignment</strong>, <strong>Text color</strong>, <strong>Overlay color</strong>, and <strong>Overlay strength</strong></dt><dd>The words alone, or with a picture beside or behind them.</dd>
+      <dt><strong>Logo</strong> and <strong>Logo width</strong></dt><dd>Leave empty to show the shop's name.</dd>
+      <dt><strong>Kicker</strong>, <strong>Heading</strong>, and <strong>Text</strong></dt><dd>Leave the text empty to use the message set in <strong>Online Store &gt; Preferences</strong>, under password protection.</dd>
+      <dt><strong>Show the newsletter</strong>, <strong>Newsletter heading</strong>, and <strong>Show the social accounts</strong></dt><dd>Social accounts come from Theme settings.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="product-page" aria-labelledby="product-page-title">
+  <h2 id="product-page-title">Product page</h2>
+  <p>The Product section shows the gallery on one side and the product information on the other. The information column stays in view while the pictures scroll past.</p>
+
+  <h3 id="pp-settings">Section settings</h3>
+  <dl class="settings">
+    <dt><strong>Image column</strong></dt><dd><strong>Left column</strong> or <strong>Right column</strong>.</dd>
+    <dt><strong>First image fills the screen</strong></dt><dd>The first picture takes the full height of the window.</dd>
+    <dt><strong>Open one collapsible row at a time</strong></dt><dd>Opening a row closes the others.</dd>
+    <dt><strong>Gallery</strong></dt><dd><strong>Grid: the first large, then two by two</strong>, <strong>Stack: one under another</strong>, or <strong>Carousel with thumbnails</strong>. On phones, the pictures always slide sideways one at a time.</dd>
+    <dt><strong>Show only the chosen variant's pictures</strong></dt><dd>Each variant's picture starts its group; the pictures after it belong to it until the next variant's picture. Pictures before the first variant picture are shared by all variants.</dd>
+    <dt><strong>Open photos full screen</strong></dt><dd>Clicking a photo opens every photo full screen, where a second click looks closer, like a loupe, following the pointer.</dd>
+    <dt><strong>Sticky add to cart bar</strong></dt><dd>A slim bar with the photo, name, chosen variant, price, and button rises at the foot of the screen once the add to cart button has been scrolled past.</dd>
+  </dl>
+  <p><strong>Rich media.</strong> The gallery shows the videos, YouTube and Vimeo links, and 3D models you add to a product in Shopify, as well as images.</p>
+
+  <h3 id="pp-blocks">Blocks</h3>
+  <p>Add, remove, and reorder blocks in the Product section. Blocks marked "one per section" can only be added once.</p>
+  <dl class="settings">
+    <dt><strong>Title</strong> (one per section)</dt><dd>The product's name.</dd>
+    <dt><strong>Vendor</strong> (one per section)</dt><dd>The product's vendor.</dd>
+    <dt><strong>Price</strong> (one per section)</dt><dd>The price, the compare-at price when the product is on sale, and the unit price when you set one. When your prices include tax, a "Taxes included." line appears under the price automatically. <strong>Show the Shop Pay Installments note</strong> adds Shopify's installments message when Shop Pay Installments is available.</dd>
+    <dt><strong>Variant picker</strong> (one per section)</dt><dd>The product's options as buttons, or as swatches. <strong>Options shown as swatches</strong> lists the option names to show as swatches, separated by commas, for example Metal, Color, or Wood. <strong>Swatches</strong> chooses what a swatch shows: <strong>Color, or variant photo</strong> (the color or image set on the option value in Shopify, otherwise the variant's photo), <strong>Variant photo</strong>, or <strong>None, words only</strong>.</dd>
+    <dt><strong>Link with drawer</strong></dt><dd>A link that opens a drawer over the product page, for a size guide, delivery details, care instructions, or questions. Add as many as you like. Settings: <strong>Link text</strong>, <strong>Page</strong> (its content is shown in the drawer), <strong>Text</strong>, <strong>Show for options named</strong> (only shown on products with one of these options; leave empty to show it on every product), <strong>Icon</strong>, and <strong>Headings open and close</strong> (each heading in the drawer becomes a question that opens on its answer).</dd>
+    <dt><strong>Quantity</strong> (one per section)</dt><dd>A quantity selector.</dd>
+    <dt><strong>Stock</strong> (one per section)</dt><dd>Says how many pieces are left when stock is low. <strong>Show the count from</strong> sets the level; <strong>Also say when it is in stock</strong> shows a line in every case.</dd>
+    <dt><strong>Buy buttons</strong> (one per section)</dt><dd>The add to cart button. <strong>Put the quantity beside the button</strong> places the Quantity block on the same line. <strong>Show the express checkout buttons</strong> adds Shop Pay, Apple Pay, and other accelerated checkouts you have turned on. On gift card products, a form lets the customer send the gift card to someone else, with their email, name, a message, and a send date.</dd>
+    <dt><strong>Subscription</strong> (one per section)</dt><dd>Purchase options for products sold with a subscription app. It only appears on products that have subscription plans.</dd>
+    <dt><strong>Delivery and reassurance</strong> (one per section)</dt><dd>The estimated delivery date, the free shipping threshold, and the reassurance lines set in Theme settings &gt; Cart. Turn each on or off with <strong>Show the estimated delivery date</strong>, <strong>Show the free delivery threshold</strong>, and <strong>Show the reassurance lines</strong>.</dd>
+    <dt><strong>Store pickup</strong> (one per section)</dt><dd>Shows where the chosen variant can be picked up, when local pickup is set up in Shopify.</dd>
+    <dt><strong>Collapsible row</strong></dt><dd>A heading that opens on its content. <strong>Use the product description</strong> fills it with the product description; otherwise write the content in <strong>Text</strong>.</dd>
+    <dt><strong>Text</strong></dt><dd>A short text.</dd>
+    <dt><strong>Reference</strong> (one per section)</dt><dd>The chosen variant's SKU.</dd>
+    <dt><strong>Custom Liquid</strong></dt><dd>Your own Liquid or HTML.</dd>
+    <dt>Apps</dt><dd>App blocks from apps you have installed. See <a href="#apps">Apps</a>.</dd>
+  </dl>
+
+  <h3 id="pp-size-guide">Show a size guide</h3>
+  <ol>
+    <li>Create a page in <strong>Online Store &gt; Pages</strong> with your size table, or prepare the text.</li>
+    <li>In the theme editor, open a product template and add a <strong>Link with drawer</strong> block to the Product section, just under the Variant picker.</li>
+    <li>Set <strong>Link text</strong> to "Size guide", choose the page in <strong>Page</strong> or write in <strong>Text</strong>, and choose the <strong>Ruler</strong> icon.</li>
+    <li>In <strong>Show for options named</strong>, type the name of your size option, for example Size. The link then appears only on products that have that option.</li>
+  </ol>
+  <p>To give every product its own questions, add another Link with drawer block, turn on <strong>Headings open and close</strong>, and connect <strong>Text</strong> to a product metafield.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="cart" aria-labelledby="cart-title">
+  <h2 id="cart-title">Cart</h2>
+  <p>Socle has a cart page and a cart drawer. The drawer slides in from the side when a customer adds a product or opens the cart from the header. Both share the settings in <a href="#ts-cart">Theme settings &gt; Cart</a>: free shipping bar, delivery estimate, discount code field, reassurance lines, gift wrap, and gift message.</p>
+  <p>Under the total, a line tells customers whether taxes are included and that shipping is calculated at checkout. It follows your tax settings in Shopify automatically.</p>
+
+  <div class="section-entry" id="s-cart">
+    <h4>Cart</h4>
+    <p>The cart page, with an empty-cart state you control.</p>
+    <dl class="settings">
+      <dt><strong>Let shoppers leave a note</strong></dt><dd>An order note field. Notes appear on the order in your admin.</dd>
+      <dt><strong>Show gift options</strong></dt><dd>The gift wrap and the gift message, as set in Theme settings &gt; Cart.</dd>
+      <dt><strong>Show the shipping estimate</strong></dt><dd>Customers enter a country and postal code to see your real shipping rates before checkout.</dd>
+      <dt><strong>Show the express checkout buttons</strong></dt><dd>Accelerated checkout buttons under the checkout button.</dd>
+      <dt><strong>Suggest pieces to go with the cart</strong> and <strong>Products to show</strong></dt><dd>Shopify's recommendations for the first product in the cart, leaving out what is already there.</dd>
+      <dt>Empty cart: <strong>Text</strong>, <strong>Button label</strong>, <strong>Button link</strong>, <strong>Button</strong>, <strong>Collections to show</strong>, and <strong>Products to show</strong></dt><dd>What customers see when the cart is empty. Products to show picks a collection and shows four of its products.</dd>
+    </dl>
+  </div>
+
+  <div class="section-entry" id="s-cart-drawer">
+    <h4>Cart drawer</h4>
+    <p>The drawer is on every page. Select it in the theme editor from the page's section list.</p>
+    <dl class="settings">
+      <dt><strong>Color scheme</strong></dt><dd>The drawer's colors.</dd>
+      <dt><strong>Show gift options</strong></dt><dd>The gift wrap and the gift message.</dd>
+      <dt><strong>Let shoppers leave a note</strong></dt><dd>Off by default in the drawer.</dd>
+      <dt><strong>Show the discount code field</strong></dt><dd>Also needs <strong>Let customers enter a discount code</strong> turned on in Theme settings &gt; Cart.</dd>
+      <dt><strong>Show the shipping estimate</strong></dt><dd>Country and postal code give your real rates before checkout.</dd>
+    </dl>
+  </div>
+
+  <h3 id="gift-wrap">Gift wrap and gift message</h3>
+  <ol>
+    <li>Create a product for your gift wrap, for example "Gift wrap", with its price. Make it available on your Online Store sales channel. If you don't ship it separately, turn off shipping and inventory tracking for it.</li>
+    <li>In the theme editor, go to <strong>Theme settings &gt; Cart</strong> and choose it in <strong>Gift wrap product</strong>.</li>
+    <li>Turn on <strong>Ask for a gift message</strong> if you also want a message field.</li>
+  </ol>
+  <p>A checkbox with the wrap's price appears in the cart page and the cart drawer. Checking it adds the gift wrap to the cart; unchecking it removes it. The gift wrap product is hidden from product cards in collections and search results. The message is saved on the order as "Gift message".</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="search" aria-labelledby="search-title">
+  <h2 id="search-title">Search</h2>
+  <h3 id="predictive-search">Predictive search</h3>
+  <p>The search icon in the header opens a search box over the page. As customers type, Socle lists matching products, collections, pages, and articles. Products are matched on their title, type, variant names, and vendor, and sold-out products appear last.</p>
+  <p>Before anything is typed, the box shows your <strong>Popular searches</strong> (Theme settings &gt; Search), the collections in <strong>Collections to offer</strong>, and four products from <strong>Products to offer</strong> (both in the Header section). Customers close the box with the Escape key, the close button, or by clicking outside it.</p>
+
+  <div class="section-entry" id="s-search">
+    <h4>Search results page</h4>
+    <p>The Search section shows full results, with tabs by kind of result, filters, and suggestions when nothing is found.</p>
+    <dl class="settings">
+      <dt><strong>Grid style</strong></dt><dd><strong>Classic grid</strong> or <strong>Detailed table</strong>. Pages and articles appear only in the classic grid.</dd>
+      <dt><strong>Columns</strong>, <strong>Results per page</strong>, <strong>After the first page</strong>, and <strong>Alignment</strong></dt><dd>Layout and pagination.</dd>
+      <dt><strong>Show the search field</strong>, <strong>Show the filters</strong>, <strong>Show how many results</strong>, and <strong>Show tabs by kind of result</strong></dt><dd>The tabs are All, Products, Journal, and Pages, each with its count.</dd>
+      <dt><strong>Heading</strong>, <strong>Show the page title</strong>, <strong>Text</strong>, <strong>Before anything is typed</strong>, and <strong>When nothing is found</strong></dt><dd>The wording of the page.</dd>
+      <dt><strong>Tips</strong> and <strong>Products to show</strong></dt><dd>Advice and four products from a collection, shown when a search finds nothing.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="apps" aria-labelledby="apps-title">
+  <h2 id="apps-title">Apps</h2>
+  <p>Socle supports Shopify app blocks and app embeds.</p>
+  <h3 id="app-blocks">Add an app block</h3>
+  <ol>
+    <li>Install the app from the Shopify App Store.</li>
+    <li>In the theme editor, open the template where you want the app, for example a product template.</li>
+    <li>In the Product or Featured product section, select <strong>Add block</strong> and choose the app's block from the Apps list.</li>
+    <li>Drag the block to where you want it, for example under the Buy buttons block, and save.</li>
+  </ol>
+  <p>App blocks are supported in the <strong>Product</strong> and <strong>Featured product</strong> sections. Apps that add a whole section appear in the <strong>Add section</strong> list. Apps that run across the store, such as chat or reviews widgets, are turned on in the <strong>App embeds</strong> panel of the theme editor.</p>
+  <h3 id="custom-liquid">Custom Liquid</h3>
+  <p>For code an app or a service gives you to paste, use the <strong>Custom Liquid</strong> block in the Product and Featured product sections, or the <strong>Custom Liquid</strong> section on any page. Code you add there is your responsibility and is not covered by theme support.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="accessibility" aria-labelledby="accessibility-title">
+  <h2 id="accessibility-title">Accessibility and languages</h2>
+  <h3 id="a11y">What Socle does</h3>
+  <ul>
+    <li>A "Skip to content" link is the first thing keyboard users reach on every page.</li>
+    <li>Menus, drawers, the search box, the gallery, and the variant picker work with the keyboard. The cart drawer and the search box keep focus inside while they are open and close with the Escape key.</li>
+    <li>Form fields, including the search field, have labels that screen readers announce.</li>
+    <li>Product images use the alt text you write in Shopify. Decorative images are hidden from screen readers.</li>
+    <li>Visitors who ask their device for less motion see content in place, without reveals, page transitions, the trailing cursor, or automatic scrolling.</li>
+    <li>The Product loop, which moves on its own, always has a visible pause button.</li>
+    <li>The text colors in every included color scheme meet a contrast ratio of at least 4.5:1 against their backgrounds.</li>
+    <li>Maps in the Contact and Addresses sections can wait until the visitor asks for them, so nothing loads from a third party without consent.</li>
+  </ul>
+  <p>Accessibility also depends on your content. Write alt text for your product images, keep enough contrast if you change colors, and give links and buttons labels that make sense on their own.</p>
+
+  <h3 id="languages">Languages</h3>
+  <p>The storefront text in Socle is translated into English and French. To sell in other languages, add them in <strong>Settings &gt; Languages</strong> and translate with the Shopify Translate &amp; Adapt app. When a text field in a section is left blank and says it keeps "the theme's own wording", the translated default is used, so it changes with the customer's language.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">FAQ</h2>
+
+  <details>
+    <summary>Why do my product photos look framed?</summary>
+    <div>
+      <p>That is Socle's mount. Each product image sits on the <strong>Mount background</strong> color of its color scheme, in a fixed portrait frame, so a catalog shot in different conditions looks consistent. To make the mount less visible, set <strong>Mount background</strong> to the same color as your photo backgrounds, or to the section's <strong>Background</strong> color, in <strong>Theme settings &gt; Colors</strong>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Why is part of my product photo cut off?</summary>
+    <div>
+      <p>Product cards use a 2:3 portrait frame, and the gallery uses 3:4. Photos with other proportions are cropped around their focal point. Set the focal point on the image so the important part stays in view, or upload portrait photos.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I change the menu?</summary>
+    <div>
+      <p>Edit the menu in <strong>Online Store &gt; Navigation</strong>. The header uses the <code>main-menu</code> menu and the footer uses the <code>footer</code> menu by default. To use a different menu, open the Header section and change <strong>Menu</strong>, or select a Menu block in the Footer section.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I offer gift wrapping?</summary>
+    <div>
+      <p>Create a gift wrap product with its price, then choose it in <strong>Theme settings &gt; Cart &gt; Gift wrap product</strong>. A checkbox appears in the cart and the cart drawer. See <a href="#gift-wrap">Gift wrap and gift message</a>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I show a size guide?</summary>
+    <div>
+      <p>Add a <strong>Link with drawer</strong> block to the Product section, choose a page or write the guide in <strong>Text</strong>, and type your size option's name in <strong>Show for options named</strong>. See <a href="#pp-size-guide">Show a size guide</a>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I add an app block?</summary>
+    <div>
+      <p>Install the app, open the product template in the theme editor, select <strong>Add block</strong> in the Product section, and choose the app's block. See <a href="#apps">Apps</a>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Can I use my own fonts?</summary>
+    <div>
+      <p>The <strong>Primary</strong> and <strong>Secondary</strong> settings in <strong>Theme settings &gt; Typography</strong> offer every font in the Shopify font library. Fonts from outside the library would need a code change, which is not covered by theme support.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I show colors or metals as swatches?</summary>
+    <div>
+      <p>Link your option values to colors or images in Shopify, using the product's category options or <strong>Settings &gt; Metafields and metaobjects</strong>. Then, in the Variant picker block, list the option names in <strong>Options shown as swatches</strong>, for example Metal, Color. Swatches also appear under product cards when <strong>Show swatches under the card</strong> is on.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Why don't I see the discount code field in the cart?</summary>
+    <div>
+      <p>It is off by default. Turn on <strong>Let customers enter a discount code</strong> in <strong>Theme settings &gt; Cart</strong>. In the cart drawer, <strong>Show the discount code field</strong> must also be on. Customers can always enter a code at checkout.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I add filters to my collection pages?</summary>
+    <div>
+      <p>Install the free Shopify Search &amp; Discovery app and set up your filters there. Make sure <strong>Show the filters</strong> is on in the Collection section. Filters you set to show swatches display them.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Why do visitors see two cookie banners?</summary>
+    <div>
+      <p>You turned on <strong>Use the theme's cookie banner</strong> while Shopify's own banner is still on. Go to <strong>Settings &gt; Customer privacy &gt; Cookie banner</strong> and remove Shopify's banner while keeping your regions, or turn the theme's banner off.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Can I stop the product loop from moving?</summary>
+    <div>
+      <p>Yes. Turn off <strong>Scroll automatically</strong> in the Product loop section. Customers can also pause it at any time with its pause button, and it stays still for visitors who ask their device for less motion.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<section id="support" aria-labelledby="support-title">
+  <h2 id="support-title">Support</h2>
+  <p>If something in Socle doesn't work as described here, contact us.</p>
+  <ul>
+    <li>Email: <a href="mailto:hello@isaure-lohest.com">hello@isaure-lohest.com</a></li>
+    <li>Contact form: <a href="support.html">Open the support form</a></li>
+  </ul>
+  <p>Please include your store URL (for example example-store.myshopify.com) and the theme version, which you can see in <strong>Online Store &gt; Themes</strong>. Screenshots or a short screen recording help us answer faster.</p>
+
+  <h3 id="support-policy">Support policy</h3>
+  <ul>
+    <li>We reply within two business days, Monday to Friday, Central European Time.</li>
+    <li><strong>Covered:</strong> questions about setting up Socle and its settings, and bugs in the theme.</li>
+    <li><strong>Not covered:</strong> custom code changes, including code added in Custom Liquid, and third-party apps. For those, contact the app developer or a Shopify Partner.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="release-notes" aria-labelledby="release-notes-title">
+  <h2 id="release-notes-title">Release notes</h2>
+  <h3 id="v0-1-0">Version 0.1.0</h3>
+  <p>First release.</p>
+  <ul>
+    <li>Three styles: Socle for premium home decor, Montage for jewelry and small catalogs, and Comptoir for premium patisserie.</li>
+    <li>Mounted product cards: every photo on a mount color in a fixed frame, with name and price at its edge, badges, color swatches, and a second photo on hover.</li>
+    <li>Product page with three gallery layouts, a full-screen photo viewer with a closer look, swatches, links with drawers for size guides and questions, a sticky add to cart bar, gift card recipients, subscriptions, and store pickup.</li>
+    <li>Cart page and cart drawer with a free shipping bar, an estimated delivery date, a shipping estimate, gift wrap and a gift message, an optional discount code field, and recommendations.</li>
+    <li>Predictive search in an overlay, with popular searches and suggested collections and products before anything is typed, and a results page with tabs.</li>
+    <li>Collection pages with filters and swatch filters, a title card, editorial tiles, a detailed table view, and page numbers, a load more button, or infinite scroll.</li>
+    <li>More than 40 sections, including a product loop, a product schedule, story chapters, editorial layouts, an FAQ with structured data, and addresses with opening hours and maps that load on request.</li>
+    <li>A header with three layouts and a mega menu, a footer on a photograph with a large mark, a welcome popup, and the theme's own cookie banner.</li>
+    <li>Reveals on scroll, page transitions, and an optional trailing cursor, all turned off for visitors who ask for less motion.</li>
+    <li>Storefront text in English and French.</li>
+  </ul>
+</section>
+
+  </main>
+</div>
+
+<footer class="colophon">
+  <p>Socle 0.1.0 by Isaure Lohest. Questions: <a href="mailto:hello@isaure-lohest.com">hello@isaure-lohest.com</a>.</p>
+</footer>
+</body>
+</html>

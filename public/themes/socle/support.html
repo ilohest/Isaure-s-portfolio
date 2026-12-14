@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socle theme support</title>
+<meta name="description" content="Contact support for the Socle Shopify theme.">
+<style>
+  :root {
+    --ground: #f7f5f0;
+    --ink: #161514;
+    --muted: #4a4741;
+    --rule: #d9d4c7;
+    --field: #ffffff;
+    --panel: #efece4;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--ink); outline-offset: 3px;
+  }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem;
+    background: var(--ink); color: var(--ground); padding: 0.5rem 1rem; z-index: 10;
+  }
+  .skip:focus { top: 1rem; }
+  .masthead { border-bottom: 1px solid var(--rule); padding: 3.5rem 1.5rem 2.5rem; }
+  .wrap { max-width: 40rem; margin: 0 auto; }
+  .eyebrow {
+    font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 0.75rem;
+  }
+  .eyebrow a { color: var(--muted); }
+  h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); margin: 0; }
+  h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+  .lede { font-family: var(--serif); font-size: 1.25rem; color: var(--muted); margin: 1rem 0 0; }
+  main { padding: 2.5rem 1.5rem 5rem; }
+  p { margin: 0 0 1rem; }
+  ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+  .field { margin: 0 0 1.5rem; }
+  label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  .hint { display: block; font-size: 0.9375rem; color: var(--muted); margin: -0.15rem 0 0.4rem; font-weight: 400; }
+  .req { color: var(--muted); font-weight: 400; }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid #77726a;
+    border-radius: 0;
+    padding: 0.7rem 0.8rem;
+  }
+  textarea { min-height: 11rem; resize: vertical; }
+  select { appearance: auto; }
+  button {
+    font: inherit;
+    background: var(--ink);
+    color: var(--ground);
+    border: 1px solid var(--ink);
+    padding: 0.8rem 1.75rem;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  button:hover { background: #000; }
+  .fallback {
+    background: var(--panel);
+    border-left: 2px solid var(--ink);
+    padding: 0.9rem 1.1rem;
+    margin: 2rem 0;
+  }
+  .fallback p { margin: 0; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { margin: 1.25rem 0 0; }
+  .status:empty { display: none; }
+  .status:focus { outline: none; }
+  .status.is-error { border-left: 2px solid #8a1c1c; padding-left: 0.9rem; }
+  .status.is-sent { border-left: 2px solid var(--ink); padding-left: 0.9rem; }
+  footer.colophon { border-top: 1px solid var(--rule); padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.9375rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#support-form">Skip to the form</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow"><a href="index.html">Socle documentation</a> · Support</p>
+    <h1>Contact support</h1>
+    <p class="lede">Tell us what you need help with in Socle. We reply within two business days, Monday to Friday, Central European Time.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p>Before you write, you may find your answer in the <a href="index.html">documentation</a> or its <a href="index.html#faq">FAQ</a>.</p>
+    <ul>
+      <li><strong>Covered:</strong> questions about setting up Socle, and bugs in the theme.</li>
+      <li><strong>Not covered:</strong> custom code changes and third-party apps.</li>
+    </ul>
+
+    <div class="fallback">
+      <p>Prefer email? Write to <a href="mailto:hello@isaure-lohest.com">hello@isaure-lohest.com</a></p>
+    </div>
+
+    <h2 id="form-title">Your request</h2>
+    <p>All fields are required.</p>
+
+    <!-- The form posts to the contact service of isaure-lohest.com (mail-service/theme-support.js
+         in the portfolio repository). It works without JavaScript; with it, the page stays put. -->
+    <form id="support-form" method="POST" action="/api/contact" aria-labelledby="form-title">
+      <input type="hidden" name="source" value="socle-theme">
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <span class="hint" id="email-hint">We reply to this address.</span>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-hint" required>
+      </div>
+
+      <div class="field">
+        <label for="store-url">Store URL</label>
+        <span class="hint" id="store-url-hint">Your myshopify.com address or your own domain.</span>
+        <input id="store-url" name="store_url" type="text" inputmode="url" autocomplete="url" placeholder="example-store.myshopify.com" aria-describedby="store-url-hint" required>
+      </div>
+
+      <div class="field">
+        <label for="theme-version">Theme version</label>
+        <span class="hint" id="theme-version-hint">Shown under the theme's name in Online Store &gt; Themes.</span>
+        <input id="theme-version" name="theme_version" type="text" value="0.1.0" autocomplete="off" aria-describedby="theme-version-hint" required>
+      </div>
+
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" autocomplete="off" required>
+          <option value="">Choose a topic</option>
+          <option>Setup question</option>
+          <option>Something looks broken</option>
+          <option>Feature request</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <span class="hint" id="description-hint">What you expected, what happened, and the page where you saw it. A link to a screenshot helps.</span>
+        <textarea id="description" name="description" autocomplete="off" aria-describedby="description-hint" required></textarea>
+      </div>
+
+      <button type="submit">Send request</button>
+      <p class="status" id="form-status" role="status" tabindex="-1"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p>Socle 0.1.0 by Isaure Lohest. <a href="index.html">Back to the documentation</a>.</p>
+  </div>
+</footer>
+<script>
+(() => {
+  const form = document.getElementById('support-form');
+  const status = document.getElementById('form-status');
+  const button = form.querySelector('button[type="submit"]');
+  const messages = {
+    sent: 'Thank you. Your request is sent, and a confirmation is on its way to your inbox. We reply within two business days.',
+    'not-sent': 'Your request could not be sent. Please try again, or write to hello@isaure-lohest.com.',
+  };
+  const show = (key) => {
+    status.textContent = messages[key];
+    status.className = 'status ' + (key === 'sent' ? 'is-sent' : 'is-error');
+    status.focus();
+  };
+
+  // Without JavaScript, the service sends the visitor back here with #sent or #not-sent.
+  const hash = location.hash.slice(1);
+  if (messages[hash]) show(hash);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!response.ok) throw new Error(response.status);
+      form.reset();
+      show('sent');
+    } catch {
+      show('not-sent');
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

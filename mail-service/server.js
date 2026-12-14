@@ -1,6 +1,7 @@
 import express from 'express';
 import nodemailer from 'nodemailer';
 import { mountIngredients } from './ingredients.js';
+import { isSocleSupport, buildSocleMails, supportRedirect } from './theme-support.js';
 
 const {
   SMTP_HOST,
@@ -95,6 +96,8 @@ const renderConfirmationEmail = ({ name, source }) => {
 
 const app = express();
 app.use(express.json({ limit: '64kb' }));
+// Le formulaire de support de Socle marche aussi sans JavaScript (cf. theme-support.js).
+app.use(express.urlencoded({ extended: false, limit: '64kb' }));
 
 // CORS optionnel (utile si le service est sur un sous-domaine ; inutile derrière
 // un reverse-proxy same-origin via Apache).
@@ -115,6 +118,7 @@ app.set('trust proxy', 'loopback');
 mountIngredients(app);
 
 app.post('/api/contact', async (req, res) => {
+  if (isSocleSupport(req.body)) return handleSocleSupport(req, res);
   const { name = '', email = '', additionalInfo = '', source = '' } = req.body ?? {};
 
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
@@ -146,5 +150,34 @@ app.post('/api/contact', async (req, res) => {
     return res.status(500).json({ error: 'send failed' });
   }
 });
+
+// Support du thème Socle : mêmes deux envois, textes propres (theme-support.js).
+async function handleSocleSupport(req, res) {
+  const body = req.body ?? {};
+  const fromForm = req.is('application/x-www-form-urlencoded');
+  const reply = (status, ok) =>
+    fromForm ? res.redirect(303, supportRedirect(ok)) : res.status(status).json(ok ? { ok: true } : { error: 'not sent' });
+
+  // Champ piège invisible : un robot le remplit, une personne non.
+  if (body.website) return reply(200, true);
+  const email = String(body.email ?? '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !String(body.description ?? '').trim()) {
+    return reply(400, false);
+  }
+
+  const { owner, confirmation } = buildSocleMails(body, {
+    esc, wrap, renderSignature, ink, accent, from: SMTP_USER,
+  });
+  try {
+    await Promise.all([
+      transporter.sendMail({ ...owner, to: OWNER_EMAIL || SMTP_USER }),
+      transporter.sendMail(confirmation),
+    ]);
+    return reply(200, true);
+  } catch (err) {
+    console.error('[mail-service] socle support send failed:', err);
+    return reply(500, false);
+  }
+}
 
 app.listen(Number(PORT), () => console.log(`[mail-service] listening on :${PORT}`));
