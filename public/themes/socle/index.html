@@ -5,137 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Socle theme documentation</title>
 <meta name="description" content="How to set up and customize Socle, a Shopify theme for small catalogs of considered products.">
-<style>
-  :root {
-    --ground: #f7f5f0;
-    --ink: #161514;
-    --muted: #4a4741;
-    --rule: #d9d4c7;
-    --panel: #efece4;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    -webkit-text-size-adjust: 100%;
-  }
-  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .skip {
-    position: absolute; left: 1rem; top: -4rem;
-    background: var(--ink); color: var(--ground); padding: 0.5rem 1rem; z-index: 10;
-  }
-  .skip:focus { top: 1rem; }
-  .masthead {
-    border-bottom: 1px solid var(--rule);
-    padding: 3.5rem 1.5rem 2.5rem;
-  }
-  .masthead__inner, .layout { max-width: 76rem; margin: 0 auto; }
-  .eyebrow {
-    font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--muted); margin: 0 0 0.75rem;
-  }
-  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.2; color: var(--ink); }
-  h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin: 0; letter-spacing: -0.01em; }
-  .lede { font-family: var(--serif); font-size: 1.3rem; color: var(--muted); max-width: 40rem; margin: 1rem 0 0; }
-  h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-    margin: 0 0 1.25rem;
-    padding-top: 3.5rem;
-  }
-  h3 { font-size: 1.45rem; margin: 2.5rem 0 0.75rem; }
-  h4 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
-  p, ul, ol, dl { margin: 0 0 1rem; }
-  ul, ol { padding-left: 1.25rem; }
-  li { margin-bottom: 0.35rem; }
-  .layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0 4rem;
-    padding: 0 1.5rem 5rem;
-  }
-  .toc {
-    border-bottom: 1px solid var(--rule);
-    padding: 1.5rem 0;
-  }
-  .toc h2 {
-    font-family: var(--sans); font-size: 0.8125rem; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--muted); padding: 0; margin: 0 0 0.75rem;
-  }
-  .toc ol { list-style: none; padding: 0; margin: 0; columns: 2 12rem; column-gap: 2rem; }
-  .toc li { margin: 0 0 0.4rem; break-inside: avoid; }
-  .toc a { text-decoration: none; }
-  .toc a:hover { text-decoration: underline; }
-  @media (min-width: 64rem) {
-    .layout { grid-template-columns: 14rem minmax(0, 1fr); }
-    .toc {
-      position: sticky; top: 0; align-self: start;
-      max-height: 100vh; overflow-y: auto;
-      border-bottom: 0; padding: 3.5rem 0 2rem;
-    }
-    .toc ol { columns: auto; }
-  }
-  main { max-width: 46rem; min-width: 0; }
-  main > section { border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
-  main > section:last-child { border-bottom: 0; }
-  strong { font-weight: 600; }
-  .muted { color: var(--muted); }
-  .note {
-    background: var(--panel);
-    border-left: 2px solid var(--ink);
-    padding: 0.9rem 1.1rem;
-    margin: 1.25rem 0;
-  }
-  .note p:last-child { margin-bottom: 0; }
-  dl.settings { margin: 0.5rem 0 1.5rem; }
-  dl.settings dt { margin-top: 0.85rem; }
-  dl.settings dd { margin: 0.15rem 0 0; color: var(--muted); }
-  .section-entry { border-top: 1px solid var(--rule); margin-top: 2.25rem; }
-  .section-entry h4 { margin-top: 1.5rem; }
-  .meta { font-size: 0.875rem; color: var(--muted); margin: -0.25rem 0 0.75rem; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.975rem; }
-  th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
-  th { font-weight: 600; }
-  .table-wrap { overflow-x: auto; }
-  details { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
-  details:last-of-type { border-bottom: 1px solid var(--rule); }
-  summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; }
-  details > div { padding-top: 0.6rem; }
-  code { font-family: var(--mono); font-size: 0.9em; background: var(--panel); padding: 0.05em 0.3em; }
-  footer.colophon { border-top: 1px solid var(--rule); padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.9375rem; }
-  footer.colophon p { max-width: 76rem; margin: 0 auto; }
-  @media print {
-    .toc, .skip { display: none; }
-    .layout { display: block; }
-    body { background: #fff; }
-  }
-</style>
+<link rel="canonical" href="https://isaure-lohest.com/themes/socle/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f4f2ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Socle">
+<meta property="og:title" content="Socle theme documentation">
+<meta property="og:description" content="Set up and customize Socle, a Shopify theme for small catalogs of considered products.">
+<meta property="og:url" content="https://isaure-lohest.com/themes/socle/">
+<meta property="og:image" content="https://isaure-lohest.com/themes/socle/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/doc.css">
+<script src="assets/doc.js" defer></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="socle-logo" viewBox="0 0 1630.26 348.00"><path fill="currentColor" d="M146.11 316.00Q124.00 316.00 103.37 312.21Q82.74 308.42 66.74 299.20Q50.74 289.99 41.37 274.53Q32.00 259.08 32.00 235.41Q32.00 233.35 32.02 231.82Q32.05 230.28 32.40 227.70L58.51 227.70Q58.16 229.54 57.96 232.43Q57.76 235.32 57.76 237.61Q57.76 256.34 69.17 268.86Q80.57 281.38 99.98 287.41Q119.40 293.45 142.81 293.45Q149.09 293.45 159.81 292.54Q170.53 291.63 182.43 288.63Q194.33 285.63 204.83 279.88Q215.34 274.12 222.03 264.59Q228.73 255.07 228.73 240.42Q228.73 225.02 220.67 214.82Q212.61 204.62 199.19 198.04Q185.78 191.46 168.83 186.57Q151.87 181.67 133.77 177.27Q115.66 172.87 98.71 167.37Q81.75 161.86 68.34 153.75Q54.93 145.64 46.86 133.11Q38.80 120.57 38.80 102.46Q38.80 87.42 44.75 74.40Q50.70 61.38 63.45 51.98Q76.20 42.58 96.72 37.29Q117.24 32.00 146.38 32.00Q167.34 32.00 185.35 36.43Q203.37 40.86 217.13 49.96Q230.89 59.07 238.60 73.20Q246.31 87.34 246.31 107.10L246.31 111.90L220.66 111.90L220.66 104.10Q220.66 88.69 211.06 77.75Q201.47 66.81 185.23 60.68Q169.00 54.55 148.74 54.55Q119.33 54.55 100.82 60.54Q82.31 66.54 73.61 76.60Q64.91 86.66 64.91 99.02Q64.91 113.52 72.97 123.09Q81.04 132.66 94.62 138.84Q108.20 145.02 125.16 149.72Q142.12 154.41 160.05 158.84Q177.98 163.26 194.93 168.92Q211.89 174.57 225.47 183.06Q239.06 191.54 247.12 204.39Q255.19 217.24 255.19 235.99Q255.19 263.68 241.23 281.44Q227.26 299.20 202.79 307.60Q178.33 316.00 146.11 316.00ZM501.89 316.00Q459.43 316.00 429.10 300.08Q398.76 284.16 382.51 252.56Q366.26 220.96 366.26 174.00Q366.26 126.64 382.51 95.24Q398.76 63.84 429.10 47.92Q459.43 32.00 501.89 32.00Q544.75 32.00 575.05 47.92Q605.36 63.84 621.61 95.24Q637.87 126.64 637.87 174.00Q637.87 220.96 621.61 252.56Q605.36 284.16 575.05 300.08Q544.75 316.00 501.89 316.00ZM501.89 293.45Q526.15 293.45 546.27 287.10Q566.40 280.76 580.83 266.88Q595.26 253.01 603.11 231.11Q610.96 209.21 610.96 178.11L610.96 170.00Q610.96 138.84 603.11 116.92Q595.26 94.99 580.83 81.12Q566.40 67.24 546.27 60.90Q526.15 54.55 501.89 54.55Q477.63 54.55 457.68 60.90Q437.73 67.24 423.30 81.12Q408.86 94.99 401.04 116.92Q393.22 138.84 393.22 170.00L393.22 178.11Q393.22 209.21 401.04 231.11Q408.86 253.01 423.30 266.88Q437.73 280.76 457.68 287.10Q477.63 293.45 501.89 293.45ZM876.60 316.00Q834.60 316.00 805.84 300.16Q777.08 284.32 762.32 252.75Q747.55 221.18 747.55 174.00Q747.55 103.33 781.72 67.67Q815.88 32.00 877.29 32.00Q913.37 32.00 940.43 43.25Q967.48 54.51 982.47 77.04Q997.45 99.58 997.45 133.85L971.59 133.85Q971.59 106.24 960.22 88.81Q948.85 71.38 927.60 62.96Q906.34 54.55 876.71 54.55Q846.40 54.55 823.21 66.36Q800.02 78.17 787.27 103.82Q774.52 129.46 774.52 171.67L774.52 180.13Q774.52 220.67 787.27 245.62Q800.02 270.57 823.18 282.01Q846.34 293.45 877.05 293.45Q906.50 293.45 927.81 285.07Q949.12 276.68 960.66 259.25Q972.20 241.82 972.20 214.21L997.45 214.21Q997.45 249.17 981.80 271.70Q966.15 294.24 938.92 305.12Q911.69 316.00 876.60 316.00ZM1120.66 311.20L1120.66 36.80L1146.37 36.80L1146.37 288.49L1281.89 288.49L1281.89 311.20ZM1387.06 311.20L1387.06 36.80L1595.86 36.80L1595.86 59.41L1412.76 59.41L1412.76 159.18L1578.26 159.18L1578.26 181.78L1412.76 181.78L1412.76 288.59L1598.26 288.59L1598.26 311.20Z"/></symbol></svg>
 <a class="skip" href="#content">Skip to content</a>
 
-<header class="masthead">
-  <div class="masthead__inner">
-    <p class="eyebrow">Theme documentation · Version 0.1.0</p>
-    <h1>Socle</h1>
-    <p class="lede">A Shopify theme for small catalogs of considered products. Each piece stands on its own plinth, with a museum-style label at its edge.</p>
+<header class="bar">
+  <div class="bar__inner">
+    <a class="bar__brand" href="./" aria-label="Socle documentation home">
+      <svg viewBox="0 0 1630.26 348.00" role="img" aria-hidden="true"><use href="#socle-logo"/></svg>
+      <span class="label">Documentation</span>
+    </a>
+    <nav class="bar__nav" aria-label="Socle">
+      <a class="label" href="./" aria-current="page">Docs</a>
+      <a class="label" href="support.html">Support</a>
+      <a class="label bar__author" href="https://isaure-lohest.com/">Isaure Lohest</a>
+    </nav>
   </div>
 </header>
 
+<div class="masthead">
+  <div class="masthead__inner">
+    <ul class="masthead__meta label">
+      <li>Shopify theme</li>
+      <li>Version 0.1.0</li>
+      <li>Updated <time datetime="2026-12-14">14 December 2026</time></li>
+    </ul>
+    <h1>Socle documentation</h1>
+    <p class="lede">A Shopify theme for small catalogs of considered products. Each piece stands on its own plinth, with a museum-style label at its edge.</p>
+    <div class="masthead__actions">
+      <a class="button" href="#getting-started">Get started</a>
+      <a class="button" href="#release-notes">Release notes</a>
+      <a class="button" href="support.html">Contact support</a>
+    </div>
+    <figure class="plate">
+      <div class="plate__mount"><img src="assets/img/socle-home.webp" width="1552" height="754" alt="The home page of a store using the Socle style: a full-width photograph of teacups, the title The Long Afternoon in large capitals, and a menu in small serif capitals." fetchpriority="high"></div>
+      <figcaption><span>The Socle style, home page</span><span class="label">Plate 01</span></figcaption>
+    </figure>
+  </div>
+</div>
+
 <div class="layout">
-  <nav class="toc" aria-labelledby="toc-title">
-    <h2 id="toc-title">Contents</h2>
-    <ol>
+  <aside class="side">
+    <div class="search" role="search">
+      <label class="visually-hidden" for="doc-search">Search the documentation</label>
+      <input id="doc-search" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-describedby="search-status" aria-controls="search-results">
+      <kbd aria-hidden="true">/</kbd>
+      <p class="search__status" id="search-status" role="status"></p>
+      <ul class="search__results" id="search-results"></ul>
+    </div>
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 class="toc__title label" id="toc-title">Contents</h2>
+      <ol>
       <li><a href="#introduction">Introduction</a></li>
       <li><a href="#getting-started">Getting started</a></li>
       <li><a href="#theme-settings">Theme settings</a></li>
@@ -149,7 +87,8 @@
       <li><a href="#support">Support</a></li>
       <li><a href="#release-notes">Release notes</a></li>
     </ol>
-  </nav>
+    </nav>
+  </aside>
 
   <main id="content">
 
@@ -159,30 +98,31 @@
   <p>Socle is a Shopify theme for stores that sell a small number of products and want each one to be seen. Every product sits on a mount, a quiet colored surface, with its name, number, and price set beside it like a label in a museum. Because every photograph is shown in the same frame and on the same surface, a catalog shot on different days, in different light, reads as one curated selection.</p>
   <p>Socle comes in three styles. A style is a starting point: a set of fonts, colors, button shapes, and spacing chosen to suit a kind of store. Shopify also calls styles <em>presets</em>. You can change any setting after you choose a style.</p>
 
-  <div class="table-wrap">
-  <table>
-    <caption class="muted" style="text-align:left; caption-side:top; padding-bottom:0.5rem;">The three Socle styles</caption>
-    <thead>
-      <tr><th scope="col">Style</th><th scope="col">Suits</th><th scope="col">Character</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Socle</strong> (default)</td>
-        <td>Premium home decor, one-of-a-kind pieces</td>
-        <td>Capitalized sans-serif headings with serif details, warm stone and pale blue color schemes, underlined buttons, and a wide page.</td>
-      </tr>
-      <tr>
-        <td><strong>Montage</strong></td>
-        <td>Jewelry and accessories, small catalogs</td>
-        <td>A classic serif paired with a light sans serif, white and near-black color schemes, outlined square buttons, a narrow page, and a trailing cursor.</td>
-      </tr>
-      <tr>
-        <td><strong>Comptoir</strong></td>
-        <td>Premium patisserie and food</td>
-        <td>A display serif with a round sans serif, cream and cocoa color schemes, filled buttons, rounded corners on buttons and images, and larger body text.</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="styles">
+    <figure class="plate">
+      <div class="plate__mount"><img src="assets/img/socle-home.webp" width="1552" height="754" loading="lazy" alt="A store in the Socle style."></div>
+      <figcaption class="visually-hidden">The Socle style</figcaption>
+      <h3>Socle <span class="muted">(default)</span></h3>
+      <p><strong>Suits:</strong> premium home decor, one-of-a-kind pieces.</p>
+      <p class="muted">Capitalized sans-serif headings with serif details, warm stone and pale blue color schemes, underlined buttons, and a wide page.</p>
+      <span class="label">No. 01</span>
+    </figure>
+    <figure class="plate">
+      <div class="plate__mount"><img src="assets/img/montage-home.webp" width="1540" height="754" loading="lazy" alt="A store in the Montage style: a serif logo, a light sans-serif menu, and two jewelry photographs side by side."></div>
+      <figcaption class="visually-hidden">The Montage style</figcaption>
+      <h3>Montage</h3>
+      <p><strong>Suits:</strong> jewelry and accessories, small catalogs.</p>
+      <p class="muted">A classic serif paired with a light sans serif, white and near-black color schemes, outlined square buttons, a narrow page, and a trailing cursor.</p>
+      <span class="label">No. 02</span>
+    </figure>
+    <figure class="plate">
+      <div class="plate__mount"><img src="assets/img/comptoir-collection.webp" width="1552" height="754" loading="lazy" alt="A collection page in the Comptoir style: a cream background, a display serif title, and cake photographs with rounded corners."></div>
+      <figcaption class="visually-hidden">The Comptoir style</figcaption>
+      <h3>Comptoir</h3>
+      <p><strong>Suits:</strong> premium patisserie and food.</p>
+      <p class="muted">A display serif with a round sans serif, cream and cocoa color schemes, filled buttons, rounded corners on buttons and images, and larger body text.</p>
+      <span class="label">No. 03</span>
+    </figure>
   </div>
 </section>
 
@@ -295,6 +235,11 @@
 
   <h3 id="ts-cart">Cart</h3>
   <p>These settings apply to both the cart page and the cart drawer.</p>
+  <figure class="plate">
+    <div class="plate__mount"><img src="assets/img/socle-collection.webp" width="1552" height="754" loading="lazy" alt="A collection page in the Socle style: a title card reading Products, then product photographs on a stone mount, each with its name and price in small serif capitals below."></div>
+    <figcaption><span>Product cards on a collection page, with the title card and badges</span><span class="label">Plate 02</span></figcaption>
+  </figure>
+
   <dl class="settings">
     <dt><strong>Free shipping from</strong></dt><dd>An amount in your store currency. A bar shows customers how much is left to reach it. Set to 0 to hide the bar. This setting only shows the bar; set up the free shipping rate itself in <strong>Settings &gt; Shipping and delivery</strong>.</dd>
     <dt><strong>Show an estimated delivery date</strong>, <strong>Earliest, in working days</strong>, and <strong>Latest, in working days</strong></dt><dd>Shows a delivery window counted from today, leaving out weekends.</dd>
@@ -809,6 +754,11 @@
 <section id="product-page" aria-labelledby="product-page-title">
   <h2 id="product-page-title">Product page</h2>
   <p>The Product section shows the gallery on one side and the product information on the other. The information column stays in view while the pictures scroll past.</p>
+  <figure class="plate">
+    <div class="plate__mount"><img src="assets/img/socle-product.webp" width="1552" height="754" loading="lazy" alt="A product page in the Socle style: the photograph on the left; on the right, the title, price, stock level, quantity, add to cart and buy it now buttons, and reassurance lines."></div>
+    <figcaption><span>The product page, with the delivery estimate and reassurance lines</span><span class="label">Plate 03</span></figcaption>
+  </figure>
+
 
   <h3 id="pp-settings">Section settings</h3>
   <dl class="settings">
@@ -858,6 +808,11 @@
   <h2 id="cart-title">Cart</h2>
   <p>Socle has a cart page and a cart drawer. The drawer slides in from the side when a customer adds a product or opens the cart from the header. Both share the settings in <a href="#ts-cart">Theme settings &gt; Cart</a>: free shipping bar, delivery estimate, discount code field, reassurance lines, gift wrap, and gift message.</p>
   <p>Under the total, a line tells customers whether taxes are included and that shipping is calculated at checkout. It follows your tax settings in Shopify automatically.</p>
+  <figure class="plate">
+    <div class="plate__mount"><img src="assets/img/socle-cart-drawer.webp" width="1568" height="754" loading="lazy" alt="The cart drawer open over a product page: a free shipping message, the product with its quantity, a gift wrap checkbox, a card message link, the subtotal, and the checkout button."></div>
+    <figcaption><span>The cart drawer, with the free shipping bar and gift options</span><span class="label">Plate 04</span></figcaption>
+  </figure>
+
 
   <div class="section-entry" id="s-cart">
     <h4>Cart</h4>
@@ -899,6 +854,11 @@
   <h3 id="predictive-search">Predictive search</h3>
   <p>The search icon in the header opens a search box over the page. As customers type, Socle lists matching products, collections, pages, and articles. Products are matched on their title, type, variant names, and vendor, and sold-out products appear last.</p>
   <p>Before anything is typed, the box shows your <strong>Popular searches</strong> (Theme settings &gt; Search), the collections in <strong>Collections to offer</strong>, and four products from <strong>Products to offer</strong> (both in the Header section). Customers close the box with the Escape key, the close button, or by clicking outside it.</p>
+  <figure class="plate">
+    <div class="plate__mount"><img src="assets/img/socle-search.webp" width="1552" height="754" loading="lazy" alt="The search box open over the page with the word vase typed: a matching collection on the left and four matching products with their prices on the right."></div>
+    <figcaption><span>Predictive search as the customer types</span><span class="label">Plate 05</span></figcaption>
+  </figure>
+
 
   <div class="section-entry" id="s-search">
     <h4>Search results page</h4>
@@ -1078,8 +1038,38 @@
   </main>
 </div>
 
-<footer class="colophon">
-  <p>Socle 0.1.0 by Isaure Lohest. Questions: <a href="mailto:hello@isaure-lohest.com">hello@isaure-lohest.com</a>.</p>
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__mark"><svg viewBox="0 0 1630.26 348.00" role="img" aria-label="Socle"><use href="#socle-logo"/></svg></div>
+    <div class="foot__cols">
+      <div>
+        <h2 class="label">Socle</h2>
+        <p>Version 0.1.0</p>
+        <p>Documentation updated <time datetime="2026-12-14">14 December 2026</time></p>
+        <p><a href="#release-notes">Release notes</a></p>
+      </div>
+      <div>
+        <h2 class="label">Help</h2>
+        <ul>
+          <li><a href="./">Documentation</a></li>
+          <li><a href="support.html">Support form</a></li>
+          <li><a href="mailto:hello@isaure-lohest.com">hello@isaure-lohest.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="label">Author</h2>
+        <ul>
+          <li><a href="https://isaure-lohest.com/">A theme by Isaure Lohest</a></li>
+          <li><a href="https://isaure-lohest.com/legal-information">Legal information</a></li>
+          <li><a href="https://isaure-lohest.com/privacy-policy">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <p>© 2026 Isaure Lohest</p>
+      <p>Shopify is a trademark of Shopify Inc.</p>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
