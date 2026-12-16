@@ -211,7 +211,7 @@
   <h3 id="ts-motion">Motion</h3>
   <p>Visitors who ask their device for less motion see everything in place, without movement.</p>
   <dl class="settings">
-    <dt><strong>Reveal content on scroll</strong></dt><dd>Sections appear gently as they come into view.</dd>
+    <dt><strong>Reveal content on scroll</strong></dt><dd>Sections appear gently as they come into view. A section with its own background keeps the background in place and only its content rises, so two sections in the same color stay joined.</dd>
     <dt><strong>How content arrives</strong></dt><dd><strong>A fade only</strong>, <strong>A fade, rising slightly</strong>, <strong>A fade, rising</strong>, or <strong>A fade, rising further</strong>.</dd>
     <dt><strong>Glide between pages</strong></dt><dd>The page fades into the next one while the header stays in place. Browsers that cannot do this simply change page.</dd>
   </dl>
@@ -231,6 +231,7 @@
     <dt><strong>Show a sale badge</strong> and <strong>Sale badge</strong></dt><dd>Shows either <strong>The word "Sale"</strong> or <strong>The discount, as a percentage</strong> when a product has a compare-at price.</dd>
     <dt><strong>Show "New" for</strong></dt><dd>The number of days after a product is published. A product tagged <code>new</code> always shows it. Set to 0 to hide it.</dd>
     <dt><strong>Show "Only a few left" from</strong></dt><dd>The stock level at which the badge appears, for products whose inventory Shopify tracks. Set to 0 to hide it.</dd>
+    <dt><strong>Badge colors</strong></dt><dd>The color scheme of the badges set on the photographs of every product card, whatever the section: its background behind the words, its text for the words. The sale badge reverses the two.</dd>
     <dt><strong>Show swatches under the card</strong></dt><dd>For an option whose values are linked to colors or patterns in Shopify. Hovering or tapping a swatch shows its photo.</dd>
   </dl>
 
@@ -336,6 +337,7 @@
       <dt><strong>Show the newsletter</strong>, <strong>Show payment icons</strong>, and <strong>Show the Follow on Shop button</strong></dt><dd>The newsletter also needs a Newsletter block in the footer.</dd>
     </dl>
     <p><strong>Blocks:</strong> <strong>Menu</strong> (<strong>Heading</strong>, <strong>Menu</strong>, which uses <code>footer</code> by default), <strong>Text</strong> (<strong>Heading</strong>, <strong>Text</strong>), and <strong>Newsletter</strong> (<strong>Heading</strong>, <strong>Text</strong>; one per footer). Newsletter sign-ups are saved as customers who accept email marketing.</p>
+    <p>Only <strong>Separator</strong>, <strong>Custom section</strong>, and <strong>Custom Liquid</strong> can be added to the footer area. The other sections are made for the page itself.</p>
   </div>
 
   <div class="section-entry" id="s-welcome-popup">
@@ -416,9 +418,9 @@
     <h4>Product schedule</h4>
     <p>A list of products as a table, one line per product, with columns you choose. Useful for a schedule of pieces for a room, a project, or an order form.</p>
     <dl class="settings">
-      <dt><strong>Heading</strong> and <strong>Lines at the right of the title</strong></dt><dd>Small lines of text beside the title, one per line.</dd>
+      <dt><strong>Heading</strong> and <strong>Lines at the right of the title</strong></dt><dd>Lines of text beside the title, one per line, set as running text.</dd>
       <dt><strong>Collection</strong> and <strong>Products to show</strong></dt><dd>Up to 40 products.</dd>
-      <dt><strong>Thumbnail width</strong>, <strong>Open the photograph on hover</strong>, and <strong>How large it opens</strong></dt><dd>The photograph of the line being read grows over the lines around it.</dd>
+      <dt><strong>Thumbnail width</strong>, <strong>Open the photograph on hover</strong>, and <strong>How large it opens</strong></dt><dd>Pointing at a photograph opens it over the lines around it, and the other lines stand back. Moving over the names and prices leaves the schedule still, so it can be read at a glance.</dd>
       <dt><strong>Show a total</strong></dt><dd>Adds up the prices of the products shown.</dd>
     </dl>
     <p><strong>Column block:</strong> <strong>Column heading</strong>, <strong>What it shows</strong> (photograph, title, vendor, product type, SKU, price, compare-at price, availability, description, an option's values, a metafield, or a link), <strong>Option name</strong>, <strong>Metafield namespace</strong>, <strong>Metafield key</strong>, <strong>Link text</strong>, and <strong>Alignment</strong>.</p>
@@ -459,7 +461,7 @@
     <dl class="settings">
       <dt><strong>Section height</strong></dt><dd><strong>A third of the window</strong>, <strong>Half the window</strong>, or <strong>The whole window</strong>. It grows if the words need more room.</dd>
       <dt><strong>Image</strong>, <strong>Image position</strong>, <strong>Image to the edge of the window</strong>, and <strong>Image link</strong></dt><dd>Without the edge option, the image keeps the page margin.</dd>
-      <dt><strong>Vertical text</strong></dt><dd>A short line set upright in the top corner, on the side away from the picture.</dd>
+      <dt><strong>Vertical text</strong></dt><dd>A short line set upright in the top corner, on the side away from the picture. It reads from the bottom up, in the same type as Five images. It never makes the section taller: a line too long for the section's height carries on in a second column.</dd>
       <dt><strong>Heading</strong> and <strong>Text</strong></dt><dd>The text is justified and hyphenated.</dd>
     </dl>
   </div>
@@ -508,7 +510,7 @@
     <h4>Centered image</h4>
     <p>One small picture, centered and kept in its own proportions, with a caption.</p>
     <dl class="settings">
-      <dt><strong>Image</strong>, <strong>Image width</strong>, <strong>Caption</strong>, and <strong>Link</strong></dt><dd>Width from 120 to 440 pixels.</dd>
+      <dt><strong>Image</strong>, <strong>Image width</strong>, <strong>Caption</strong>, and <strong>Link</strong></dt><dd>Width from 120 to 440 pixels. With a link, the picture zooms in slightly when pointed at, as on product cards; its frame stays still.</dd>
     </dl>
   </div>
 
@@ -567,7 +569,7 @@
     <dl class="settings">
       <dt><strong>Shape</strong></dt><dd><strong>Wave</strong>, <strong>Swell</strong>, <strong>Arch</strong>, <strong>Slant</strong>, <strong>Chevron</strong>, <strong>Teeth</strong>, <strong>Ripple</strong>, or <strong>Scallop</strong>.</dd>
       <dt><strong>Height</strong>, <strong>Edge to edge</strong>, <strong>Point it upward</strong>, and <strong>Mirror it</strong></dt><dd>A taller separator makes a deeper curve.</dd>
-      <dt><strong>Color below</strong></dt><dd>Choose the color scheme of the section that follows.</dd>
+      <dt><strong>Color below</strong></dt><dd>Choose the color scheme of the section that follows. With <strong>Reveal content on scroll</strong>, the separator and the sections on either side of it stay in place, so no seam opens between their colors.</dd>
     </dl>
   </div>
 
