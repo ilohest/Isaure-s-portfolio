@@ -1,10 +1,10 @@
 // Support du thème Shopify « Socle » : le formulaire de
-// https://isaure-lohest.com/themes/socle/support.html poste sur /api/contact
+// https://socle.isaure-lohest.com/docs/support.html poste sur /api/contact
 // avec source = 'socle-theme'. Mêmes envois que le contact du portfolio
 // (un mail pour Isaure, un accusé de réception), avec leurs propres textes.
 
 export const SOCLE_SOURCE = 'socle-theme';
-const SUPPORT_PAGE = 'https://isaure-lohest.com/themes/socle/support.html';
+const SUPPORT_PAGE = 'https://socle.isaure-lohest.com/docs/support.html';
 
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
@@ -58,7 +58,7 @@ export const buildSocleMails = (body, { esc, wrap, renderSignature, ink, accent,
   <p style="margin:0 0 16px;">Thank you for writing. We received your request about the Socle theme and will reply within two business days, Monday to Friday, Central European Time.</p>
   <p style="margin:0 0 24px;">If you think of anything to add, such as screenshots or the steps that lead to the problem, reply to this email.</p>
   <p style="margin:0 0 24px;">
-    <a href="https://isaure-lohest.com/themes/socle/" style="display:inline-block;padding:10px 18px;border:1px solid ${ink};color:${ink};text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">
+    <a href="https://socle.isaure-lohest.com/docs/" style="display:inline-block;padding:10px 18px;border:1px solid ${ink};color:${ink};text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">
       Read the documentation
     </a>
   </p>
