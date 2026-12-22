@@ -52,10 +52,10 @@ const webDevProjects: WebDevProject[] = [
   },
   {
     id: 18,
-    title: 'Multi-role Professional Platform',
+    title: 'Multi-Role Client Collaboration Platform',
     year: '2026',
     order: 202606,
-    sector: 'Regulated professions',
+    sector: 'Professional services',
     placeholder: '',
     projectLink: '/work/web-development/professional-platform',
   },

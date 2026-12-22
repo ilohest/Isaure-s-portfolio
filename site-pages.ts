@@ -150,8 +150,8 @@ export const webDevelopmentPages = {
   ),
   'professional-platform': createWebProject(
     'professional-platform',
-    'Multi-role Professional Platform',
-    'A bilingual web platform that turns the full lifecycle of a case into a clear shared workspace for clients, professionals and their teams.',
+    'Multi-Role Client Collaboration Platform',
+    'A bilingual web platform that brings clients, professionals and their teams into the same project: conversations, appointments, deliverables, documents and payments.',
   ),
   'alyssa-coleman-back-of-house': createWebProject(
     'alyssa-coleman-back-of-house',

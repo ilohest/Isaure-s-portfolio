@@ -3,32 +3,27 @@ import ProjectSheet from '../v2/ProjectSheet.astro';
 import type { SheetBlock } from './case-study';
 import type { ImageMetadata } from 'astro';
 
-// schémas d'interface (wireframes) : aplats de couleur, sans texte ni capture réelle
-const images = import.meta.glob<ImageMetadata>('/src/assets/media-src/projects/web-dev/professional-platform/*.png', {
-  eager: true,
-  import: 'default',
-});
-const pic = (base: string): ImageMetadata =>
-  images[`/src/assets/media-src/projects/web-dev/professional-platform/${base}.png`];
+// Page de secours, si Sanity ne répond pas : le contenu affiché vient des sections Sanity
+// (studio/scripts/set-professional-platform-texts.ts, textes anglais identiques à ceux-ci).
+// Écrans recréés avec des données fictives, servis par Sanity.
+const pic = (id: string): ImageMetadata =>
+  ({ src: `https://cdn.sanity.io/images/lplxpp6m/production/${id}-1600x1200.png`, width: 1600, height: 1200, format: 'webp' }) as ImageMetadata;
 
 const screens = [
-  { base: '01-cases', caption: 'Case overview (wireframe) — compact statuses show what is happening and what needs attention.' },
-  { base: '02-intake', caption: 'Guided intake (wireframe) — the specialist classification stays behind a familiar, progressive interface.' },
-  {
-    base: '03-calendar',
-    caption: 'Scheduling (wireframe) — consultations and appointments share one view, connected to availability rules and calendar constraints.',
-  },
-  { base: '04-activity', caption: 'Case activity (wireframe) — messages, documents, events and approvals form one permission-aware chronology.' },
+  { id: '010bb3c75fc26befbf10f89ba04e2f98e77cb9dc', caption: 'Dashboard: what needs attention, for how long, and the next deadline.' },
+  { id: '2a1c9428f0d02680c1579e4c4ce81685b8638bb2', caption: 'Activity thread: messages, documents, events and payments in one permission-aware timeline.' },
+  { id: '08ce117735f39245604b3020e7b34f16b0de0f72', caption: 'Scheduling: appointments and deadlines, connected to availability and time off.' },
+  { id: '7ead57bc024c8826b44a1581ff49fc67bc60afa9', caption: 'Interface details: requests, expected documents and payments.' },
 ];
 
 const decisions = [
   {
-    title: 'One case file, several views',
-    text: 'I structured the product around a shared case file, then adapted its information and actions to each role and permission level.',
+    title: 'One project, several views',
+    text: 'I structured the product around a shared project, then adapted its information and actions to each role and permission level.',
   },
   {
     title: 'Plain language first',
-    text: 'The intake starts with an everyday situation or a description in the user’s own words, rather than requiring specialist terminology.',
+    text: 'Each request starts in the user’s own words, with no technical vocabulary required.',
   },
   {
     title: 'Visible next steps',
@@ -51,11 +46,11 @@ const technicalGroups = [
   },
   {
     title: 'Security & reliability',
-    text: 'Case-level access control, runtime validation, MFA flows, file validation, antivirus scanning, monitoring and automated tests.',
+    text: 'Project-level access control, runtime validation, MFA flows, file validation, antivirus scanning, monitoring and automated tests.',
   },
   {
     title: 'Business workflows',
-    text: 'Structured states, scheduling rules, real-time updates and generated documents support case files as they progress over time.',
+    text: 'Structured states, scheduling rules, real-time updates and generated documents support projects as they progress over time.',
   },
 ];
 
@@ -67,8 +62,8 @@ const blocks: SheetBlock[] = [
     title: 'Project context',
     paragraphs: [
       'I led the project team while contributing hands-on to the design of the business workflows, the UX/UI and the full-stack development of the platform, including role-based experiences, confidential document handling, real-time updates and scheduling.',
-      'The platform brings together consultations, appointments, written deliverables, documents, fees and payments. These activities are closely connected, but they are not viewed or handled in the same way by everyone involved.',
-      'I used the case file as the central organising unit. Conversations, dates, documents, financial actions and professional work all connect back to it, while permissions determine what each person can see and do.',
+      'The platform brings together conversations, appointments, deliverables, documents and payments. These activities are closely connected, but they are not viewed or handled in the same way by everyone involved.',
+      'I used the project as the central organising unit. Conversations, dates, documents, financial actions and professional work all connect back to it, while permissions determine what each person can see and do.',
     ],
   },
   {
@@ -80,8 +75,17 @@ const blocks: SheetBlock[] = [
       'The platform is bilingual, so every label, message and notification had to work for different audiences from day one.',
     ],
   },
+  {
+    type: 'text',
+    title: 'What the platform does',
+    paragraphs: [
+      'For professionals: see priority actions, request documents, hand a task to a colleague, manage availability and track payments.',
+      'For clients: exchange messages, upload documents, approve a deliverable or ask for changes.',
+    ],
+  },
   { type: 'text', title: 'Selected design decisions', paragraphs: decisions.map((d) => `${d.title}: ${d.text}`) },
-  { type: 'gallery', items: screens.map((_, i) => ({ src: pic(screens[i].base), alt: screens[i].caption })) },
+  { type: 'text', title: 'Gallery', paragraphs: ['Screens recreated with fictional data to protect client confidentiality.'] },
+  { type: 'gallery', items: screens.map((s) => ({ src: pic(s.id), alt: s.caption })) },
   {
     type: 'text',
     title: 'Behind the screens',
@@ -109,12 +113,12 @@ const { year = '', others = [] } = Astro.props;
 <ProjectSheet
   year={year}
   others={others}
-  title="Multi-role Professional Platform"
-  sector="Regulated professions"
+  title="Multi-Role Client Collaboration Platform"
+  sector="Professional services"
   format="Multi-role web platform"
   tags={tags}
   projectParagraphs={[
-    'I designed and developed a platform that brings clients, professionals and their teams into the same case file while giving each role a different level of information and control.',
+    'I designed and developed a platform that brings clients, professionals and their teams into the same project while giving each role a different level of information and control.',
   ]}
   blocks={blocks}
   showContext={false}

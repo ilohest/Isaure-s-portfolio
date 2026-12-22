@@ -574,7 +574,16 @@ for (let i = 0; i < blocks.length; i++) {
     align-items: end;
   }
   .ps__gal {
+    /* image et légende sur deux rangées communes : les images restent alignées même si les légendes n'ont pas la même longueur */
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: end;
     margin: 0;
+  }
+  .ps__gal figcaption {
+    align-self: start;
   }
   .ps__gal figcaption {
     padding-top: 8px;
