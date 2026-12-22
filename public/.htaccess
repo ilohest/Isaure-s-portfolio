@@ -1,6 +1,8 @@
 <IfModule mod_mime.c>
   RemoveHandler .var
   RemoveType .var
+  # accents de llms.txt
+  AddCharset utf-8 .txt
 </IfModule>
 
 # Site statique multi-pages (Astro) : chaque route a son propre fichier HTML.

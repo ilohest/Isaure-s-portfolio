@@ -1,12 +1,12 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import { SITE_DEFAULTS } from '../../site-pages';
 // Icônes + utilitaires (indépendants de PrimeVue ; à réévaluer en fin de portage).
 import 'primeicons/primeicons.css';
 // CSS global projet (Tailwind v4 + styles + shell + base .p-button/.p-card
 // + classes primeflex résiduelles redéfinies dans base-ui.css)
 import '../styles/global.css';
 // Shell : header/footer statiques (.astro), bird en island.
+import SiteJsonLd from '../components/seo/SiteJsonLd.astro';
 import SiteHeader from '../components/shell/SiteHeader.astro';
 import SiteFooter from '../components/shell/SiteFooter.astro';
 import FlyingBird from '../components/shell/FlyingBird.vue';
@@ -22,63 +22,12 @@ const { hideFooter = false, hideHeader = false } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const isHome = currentPath.replace(/\/+$/, '') === '' || currentPath === '/';
-const siteUrl = (Astro.site?.href ?? SITE_DEFAULTS.siteUrl).replace(/\/$/, '');
 const gaId = import.meta.env.PUBLIC_GA_ID || 'G-WRX229D5CX';
 
 // 4 familles Google Fonts en une seule requête (chargée en non-bloquant).
 const fontsHref =
   'https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Reenie+Beanie&family=Xanh+Mono:ital@0;1&display=swap';
 
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Isaure Lohest',
-  url: siteUrl,
-  jobTitle: 'Web Designer & Developer',
-  image: SITE_DEFAULTS.defaultOgImage,
-  sameAs: ['https://www.instagram.com/isaurelohest/'],
-  knowsAbout: [
-    'Web design',
-    'Web development',
-    'UX/UI design',
-    'Brand identity',
-    'Branding',
-    'Frontend development',
-    'SEO optimization',
-  ],
-  worksFor: { '@type': 'Organization', name: 'Isaure Lohest Studio', url: siteUrl },
-};
-
-const websiteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Isaure Lohest Portfolio',
-  url: siteUrl,
-  inLanguage: 'en',
-  author: { '@type': 'Person', name: 'Isaure Lohest', url: siteUrl },
-};
-
-const serviceLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Isaure Lohest',
-  url: siteUrl,
-  image: SITE_DEFAULTS.defaultOgImage,
-  description:
-    'Independent web designer, frontend developer, and branding designer creating editorial websites, digital products, visual identities, and SEO-conscious portfolio experiences.',
-  founder: { '@type': 'Person', name: 'Isaure Lohest', url: siteUrl },
-  areaServed: ['Europe', 'Remote'],
-  serviceType: ['Web design', 'Frontend development', 'UX/UI design', 'Brand identity', 'SEO optimization'],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Creative and digital services',
-    itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web design and development', url: `${siteUrl}/services` } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Brand identity design', url: `${siteUrl}/work/branding` } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SEO optimization', url: `${siteUrl}/services` } },
-    ],
-  },
-};
 ---
 
 <!doctype html>
@@ -128,9 +77,7 @@ const serviceLd = {
       gtag('config', gaId);
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+    <SiteJsonLd lang="en" />
 
     <slot name="head" />
 

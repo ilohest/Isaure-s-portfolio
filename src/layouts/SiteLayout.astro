@@ -1,8 +1,9 @@
 ---
 import '../styles/v2.css';
-import { getDict, localePath, stripLang } from '../i18n';
+import { getDict, isBilingual, localeUrl, stripLang } from '../i18n';
 import type { Lang } from '../i18n';
 import { SITE_DEFAULTS } from '../../site-pages';
+import SiteJsonLd from '../components/seo/SiteJsonLd.astro';
 import SiteNav from '../components/v2/SiteNav.astro';
 import SiteFoot from '../components/v2/SiteFoot.astro';
 import ContactNotes from '../components/v2/ContactNotes.astro';
@@ -25,8 +26,8 @@ const siteUrl = (Astro.site?.href ?? SITE_DEFAULTS.siteUrl).replace(/\/$/, '');
 const path = Astro.url.pathname;
 const base = stripLang(path);
 const canonical = `${siteUrl}${path}`;
-const frUrl = `${siteUrl}${localePath(base, 'fr')}`;
-const enUrl = `${siteUrl}${localePath(base, 'en')}`;
+const frUrl = localeUrl(siteUrl, base, 'fr');
+const enUrl = localeUrl(siteUrl, base, 'en');
 const gaId = import.meta.env.PUBLIC_GA_ID || 'G-WRX229D5CX';
 const ogImage = SITE_DEFAULTS.defaultOgImage;
 
@@ -46,9 +47,13 @@ const fontsHref =
     <meta name="author" content="Isaure Lohest" />
     {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="fr" href={frUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={frUrl} />
+    {isBilingual(base) && (
+      <>
+        <link rel="alternate" hreflang="fr" href={frUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={frUrl} />
+      </>
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -61,6 +66,7 @@ const fontsHref =
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,6 +80,7 @@ const fontsHref =
       gtag('js', new Date());
       gtag('config', gaId);
     </script>
+    <SiteJsonLd lang={lang} />
     <slot name="head" />
   </head>
   <body class={bodyClass}>

@@ -1,0 +1,74 @@
+---
+// Identité du site (personne, activité, site), commune à toutes les pages. Les @id permettent aux autres
+// données structurées (projets, FAQ…) de désigner la même personne.
+import { SITE_DEFAULTS } from '../../../site-pages';
+import { getDict, localeUrl } from '../../i18n';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = getDict(lang);
+const fr = lang === 'fr';
+
+const siteUrl = (Astro.site?.href ?? SITE_DEFAULTS.siteUrl).replace(/\/$/, '');
+const personId = `${siteUrl}/#person`;
+const serviceId = `${siteUrl}/#service`;
+const brussels = { '@type': 'City', name: fr ? 'Bruxelles' : 'Brussels' };
+const barcelona = { '@type': 'City', name: fr ? 'Barcelone' : 'Barcelona' };
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Isaure Lohest',
+      alternateName: "Isaure Lohest d'Hooghvorst",
+      url: `${siteUrl}/`,
+      jobTitle: fr ? 'Web designer et développeuse' : 'Web designer and developer',
+      description: d.about.description,
+      email: 'hello@isaure-lohest.com',
+      workLocation: [brussels, barcelona],
+      sameAs: [
+        'https://www.linkedin.com/in/isaurelohest/',
+        'https://www.malt.fr/profile/isaurelohest',
+        'https://contra.com/isaure_lohest_xgv6xybv',
+        'https://www.instagram.com/isaurelohest/',
+      ],
+      knowsAbout: d.services.items.map((s) => s.title),
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': serviceId,
+      name: 'Isaure Lohest',
+      url: `${siteUrl}/`,
+      image: SITE_DEFAULTS.defaultOgImage,
+      description: d.services.description,
+      email: 'hello@isaure-lohest.com',
+      founder: { '@id': personId },
+      address: { '@type': 'PostalAddress', addressLocality: brussels.name, addressCountry: 'BE' },
+      areaServed: [brussels, barcelona, { '@type': 'Place', name: 'Europe' }],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Services',
+        itemListElement: d.services.items.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, url: localeUrl(siteUrl, '/services', lang) },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'Isaure Lohest',
+      url: `${siteUrl}/`,
+      inLanguage: ['fr', 'en'],
+      publisher: { '@id': personId },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

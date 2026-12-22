@@ -25,6 +25,8 @@ export default defineConfig({
   integrations: [
     vue(),
     sitemap({
+      // pages internes en noindex : hors du sitemap
+      filter: (page) => !/\/(story-console|grille-tarifaire)\/?$/.test(page),
       // lastmod = date du build (Google l'exploite ; changefreq/priority sont
       // largement ignorés mais font partie d'un sitemap complet/standard).
       changefreq: 'monthly',

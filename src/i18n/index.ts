@@ -53,6 +53,15 @@ export const localePath = (path: string, lang: Lang): string => {
   return fr || '/';
 };
 
+/** Adresse absolue définitive, avec la barre finale servie par le serveur (sans elle : redirection 301). */
+export const localeUrl = (siteUrl: string, path: string, lang: Lang): string =>
+  `${siteUrl}${localePath(path, lang).replace(/\/*$/, '/')}`;
+
+const BILINGUAL = new Set(['/', '/work', '/services', '/process', '/about', '/faq', '/contact']);
+/** La page existe-t-elle en fr et en en ? (non pour les pages légales, la 404…) */
+export const isBilingual = (canonPath: string): boolean =>
+  BILINGUAL.has(canonPath) || canonPath.startsWith('/work/');
+
 /** Même page dans l'autre langue. */
 export const alternatePath = (pathname: string, lang: Lang): string =>
   localePath(stripLang(pathname), lang === 'fr' ? 'en' : 'fr');
