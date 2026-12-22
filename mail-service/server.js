@@ -1,7 +1,7 @@
 import express from 'express';
 import nodemailer from 'nodemailer';
 import { mountIngredients } from './ingredients.js';
-import { isSocleSupport, buildSocleMails, supportRedirect } from './theme-support.js';
+import { isSocleSupport, buildSocleMails, supportRedirect, socleAttachments } from './theme-support.js';
 
 const {
   SMTP_HOST,
@@ -95,7 +95,13 @@ const renderConfirmationEmail = ({ name, source }) => {
 };
 
 const app = express();
-app.use(express.json({ limit: '64kb' }));
+// Les pièces jointes du support de Socle voyagent en base64 dans le JSON : 8 Mo
+// de fichiers en font 11. Seule cette adresse accepte autant.
+const petitJson = express.json({ limit: '64kb' });
+const grandJson = express.json({ limit: '11500kb' });
+app.use((req, res, next) =>
+  (req.path === '/api/contact' && req.query.files === '1' ? grandJson : petitJson)(req, res, next),
+);
 // Le formulaire de support de Socle marche aussi sans JavaScript (cf. theme-support.js).
 app.use(express.urlencoded({ extended: false, limit: '64kb' }));
 
@@ -165,12 +171,15 @@ async function handleSocleSupport(req, res) {
     return reply(400, false);
   }
 
+  const attachments = socleAttachments(body.attachments);
+  if (!attachments) return reply(400, false);
+
   const { owner, confirmation } = buildSocleMails(body, {
     esc, wrap, renderSignature, ink, accent, from: SMTP_USER,
   });
   try {
     await Promise.all([
-      transporter.sendMail({ ...owner, to: OWNER_EMAIL || SMTP_USER }),
+      transporter.sendMail({ ...owner, attachments, to: OWNER_EMAIL || SMTP_USER }),
       transporter.sendMail(confirmation),
     ]);
     return reply(200, true);

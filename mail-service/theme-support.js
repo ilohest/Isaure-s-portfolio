@@ -14,6 +14,30 @@ export const isSocleSupport = (body) => body?.source === SOCLE_SOURCE;
 // sur la page, qui affiche le résultat d'après l'ancre.
 export const supportRedirect = (ok) => `${SUPPORT_PAGE}#${ok ? 'sent' : 'not-sent'}`;
 
+// Les fichiers joints : trois au plus, 8 Mo en tout, des images, des vidéos ou
+// des PDF. Rend null dès que quelque chose sort de là. Ils ne partent qu'à
+// Isaure, jamais dans l'accusé de réception.
+const FICHIERS_MAX = 3;
+const OCTETS_MAX = 8 * 1024 * 1024;
+const TYPES = /\.(png|jpe?g|gif|webp|heic|pdf|mp4|mov)$/i;
+
+export const socleAttachments = (liste) => {
+  if (liste === undefined) return [];
+  if (!Array.isArray(liste) || liste.length > FICHIERS_MAX) return null;
+  let total = 0;
+  const pieces = [];
+  for (const f of liste) {
+    const filename = String(f?.name ?? '').replace(/[^\p{L}\p{N} ._()-]/gu, '_').slice(-120);
+    const brut = f?.content;
+    if (!TYPES.test(filename) || typeof brut !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(brut)) return null;
+    const content = Buffer.from(brut, 'base64');
+    total += content.length;
+    if (total > OCTETS_MAX) return null;
+    pieces.push({ filename, content });
+  }
+  return pieces;
+};
+
 export const buildSocleMails = (body, { esc, wrap, renderSignature, ink, accent, from }) => {
   const name = clip(body.name, 120);
   const email = clip(body.email, 200);
