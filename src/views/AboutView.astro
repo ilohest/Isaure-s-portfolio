@@ -241,6 +241,24 @@ const shots = [
         el.style.removeProperty('--s');
       });
     };
+    // la version nette se pose par-dessus la petite une fois décodée : changer le fichier de l'image
+    // en place laisserait voir le fond blanc le temps du chargement (clignotement)
+    const sharpen = (el: HTMLElement, width: number) => {
+      const img = el.querySelector('img');
+      if (!img || el.dataset.sharp) return;
+      el.dataset.sharp = '1';
+      const big = new Image();
+      big.className = 'about__sharp';
+      big.alt = '';
+      big.setAttribute('aria-hidden', 'true');
+      big.decoding = 'sync';
+      big.sizes = `${width}px`;
+      big.srcset = img.srcset;
+      big.decode().then(
+        () => el.append(big),
+        () => delete el.dataset.sharp, // échec du chargement : on réessaiera au prochain survol
+      );
+    };
     const activate = (i: number) => {
       if (i === active) return;
       if (!base.length) measure();
@@ -263,8 +281,7 @@ const shots = [
           el.style.transform = `translate(${sx.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
           el.classList.add('is-active');
           el.style.setProperty('--s', s.toFixed(3));
-          const img = el.querySelector('img');
-          if (img) img.sizes = '34vw'; // charge la version nette
+          sharpen(el, Math.ceil(b.w * s));
           return;
         }
         el.classList.remove('is-active');
@@ -701,6 +718,18 @@ const shots = [
     background: #fff;
     box-shadow: 0 0 0 calc(1px / var(--s, 1)) color-mix(in srgb, var(--ink) 9%, transparent);
   }
+  .about__shot .about__sharp {
+    position: absolute;
+    inset: 0;
+    background: none;
+    box-shadow: none;
+    animation: about-sharp 0.25s ease-out;
+  }
+  @keyframes about-sharp {
+    from {
+      opacity: 0;
+    }
+  }
 
   @media (max-width: 1000px) {
     .about__shots {
@@ -774,6 +803,9 @@ const shots = [
   @media (prefers-reduced-motion: reduce) {
     .about__shot {
       transition: none;
+    }
+    .about__shot .about__sharp {
+      animation: none;
     }
     .ink-u__line path {
       transition: none;
