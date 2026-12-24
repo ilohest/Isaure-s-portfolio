@@ -58,6 +58,16 @@ export const isComingSoon = async (slug: string): Promise<boolean> => {
   }
 };
 
+/** Mode hiver de l'accueil (flocons et bonhomme de neige) : réglée dans Sanity (« Page d'accueil » → « Mode hiver »). WINTER=1 (en local) : l'affiche sans rien publier. */
+export const isWinterMode = async (): Promise<boolean> => {
+  if (process.env.WINTER === '1') return true;
+  try {
+    return (await sanityClient.fetch<boolean | null>(`*[_id == "siteSettings"][0].winterMode`)) === true;
+  } catch {
+    return false; // Sanity injoignable au build : l'accueil reste sans décor d'hiver
+  }
+};
+
 export const fetchSanityProjects = async (): Promise<WorkProject[]> => {
   const rows = await sanityClient.fetch<SanityProject[]>(PROJECTS_QUERY);
   const bySlug = new Map<string, Partial<Record<'fr' | 'en', SanityProject>>>();

@@ -3,6 +3,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { getDict, localePath } from '../i18n';
 import type { Lang } from '../i18n';
 import { BOAT_VIEWBOX, boatInner } from '../lib/boat';
+import { SNOWMAN_VIEWBOX, snowmanInner } from '../lib/snowman';
+import { isWinterMode } from '../lib/sanity';
 
 interface Props {
   lang: Lang;
@@ -11,6 +13,7 @@ interface Props {
 }
 const { lang, contact = false } = Astro.props;
 const d = getDict(lang);
+const winter = await isWinterMode();
 
 const hrefs = {
   work: localePath('/work', lang),
@@ -42,6 +45,7 @@ const hrefs = {
       data-cta-href={localePath('/contact', lang)}
     >
     </div>
+    {winter && <canvas class="home__snow" data-snow aria-hidden="true" />}
     <div class="home__clock label" data-clock data-lang={lang} data-location={d.home.location}>
       <span data-clock-date></span>
       <span data-clock-time></span>
@@ -60,6 +64,7 @@ const hrefs = {
           d="M30,5 C95,2 205,7 270,4 C291,7 297,22 296,29 C294,45 281,52 262,51 C200,55 100,53 32,51 C11,50 4,39 4,27 C4,13 13,7 30,5 Z"
         />
       </svg>
+      {winter && <svg class="home__snowman" viewBox={SNOWMAN_VIEWBOX} aria-hidden="true" set:html={snowmanInner} />}
       <span class="home__cta-label">{d.home.cta}</span>
     </a>
     <ul class="home__services">
@@ -75,6 +80,9 @@ const hrefs = {
 
 <script>
   import '../scripts/river';
+
+  // la neige n'est chargée que si elle est activée dans Sanity
+  if (document.querySelector('[data-snow]')) void import('../scripts/snow');
 
   const clock = document.querySelector<HTMLElement>('[data-clock]');
   if (clock) {
@@ -123,6 +131,20 @@ const hrefs = {
     display: block;
     width: 100%;
     height: 100%;
+  }
+  /* devant la rivière, derrière les textes ; ne gêne aucun clic */
+  .home__snow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 3s var(--ease);
+  }
+  .home__snow.is-on {
+    opacity: 1;
   }
   .home__clock {
     position: absolute;
@@ -176,6 +198,16 @@ const hrefs = {
     stroke-width: 1.8;
     stroke-linejoin: round;
     transition: fill 0.6s var(--ease);
+  }
+  /* posé sur le bord du bouton, il le suit au survol */
+  .home__snowman {
+    position: absolute;
+    right: 40px;
+    bottom: calc(100% - 7px);
+    width: 42px;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
   }
   .home__cta:hover {
     color: #fff;
@@ -244,6 +276,11 @@ const hrefs = {
       bottom: 20px;
       font-size: 15.5px;
       padding: 14px 20px 14px 16px;
+    }
+    .home__snowman {
+      right: auto;
+      left: 24px;
+      width: 36px;
     }
   }
   .home__fallback {

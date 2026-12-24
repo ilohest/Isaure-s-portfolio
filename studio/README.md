@@ -30,6 +30,10 @@ Trois onglets par document :
 
 Le site est statique : après une modification, il faut le reconstruire (`npm run build` à la racine, puis déploiement).
 
+## Mode hiver (flocons et bonhomme de neige sur l'accueil)
+
+Menu « Page d'accueil » → « Mode hiver » : activer ou désactiver, puis publier. En local, `WINTER=1 npm run dev:site` l'affiche sans rien publier.
+
 ## Importer les projets du site actuel
 
 ```bash

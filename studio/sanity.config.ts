@@ -24,9 +24,12 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // « Créer » passe par le plugin (un modèle par langue) : le modèle sans langue est retiré
-    templates: (prev) => prev.filter((t) => t.id !== 'project'),
+    templates: (prev) => prev.filter((t) => t.id !== 'project' && t.id !== 'siteSettings'),
   },
   document: {
     newDocumentOptions: (prev) => prev.filter(({ templateId }) => templateId !== 'project' && templateId !== 'project-parameterized'),
+    // réglages : un document unique, ni duplicable ni supprimable
+    actions: (prev, { schemaType }) =>
+      schemaType === 'siteSettings' ? prev.filter(({ action }) => action && ['publish', 'discardChanges', 'restore'].includes(action)) : prev,
   },
 });

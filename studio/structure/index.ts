@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react';
 import type { StructureResolver } from 'sanity/structure';
 import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list';
-import { BookIcon, CodeBlockIcon, CogIcon, ProjectsIcon, TagIcon } from '@sanity/icons';
+import { BookIcon, CodeBlockIcon, CogIcon, HomeIcon, ProjectsIcon, TagIcon } from '@sanity/icons';
 import { baseLanguage } from '../lib/i18n';
+import { SITE_SETTINGS_ID } from '../schemaTypes/siteSettings';
 import { PromptPane } from './PromptPane';
 
 /**
@@ -21,6 +22,12 @@ export const structure: StructureResolver = (S, context) =>
   S.list()
     .title('Studio')
     .items([
+      S.listItem()
+        .title("Page d'accueil")
+        .icon(HomeIcon)
+        .id(SITE_SETTINGS_ID)
+        .child(S.document().schemaType('siteSettings').documentId(SITE_SETTINGS_ID).title("Page d'accueil")),
+      S.divider(),
       orderableDocumentListDeskItem({
         type: 'project',
         title: 'Projets',

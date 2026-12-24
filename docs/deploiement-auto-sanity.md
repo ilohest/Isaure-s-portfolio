@@ -20,6 +20,6 @@ Compte environ 1 à 2 minutes. `scripts/deploy-vps.sh` reste utilisable à la ma
 ## Réglage du webhook Sanity
 sanity.io/manage → projet `lplxpp6m` → API → Webhooks :
 - URL : `https://isaure-lohest.com/hooks/sanity` · POST · Dataset `production` · Create/Update/Delete
-- Filtre : `_type in ["project", "sector", "service", "technology"]`
+- Filtre : `_type in ["project", "sector", "service", "technology", "siteSettings"]`
 - Header : `Authorization: Bearer <secret du VPS>`
 - Drafts : décoché
